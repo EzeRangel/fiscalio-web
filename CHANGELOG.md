@@ -2,6 +2,9 @@
 
 Historial de cambios técnicos, optimizaciones de SEO y producto para mediciones de Growth.
 
+## 2026-12-05
+- **SEO**: Creación de `app/robots.ts` para servir `/robots.txt` (antes respondía 404). Bloquea `/admin/` y `/api/`, deja `/api/og` accesible para que los bots de vista previa de enlaces puedan leer las imágenes OG, y apunta al sitemap `https://www.fiscalio.app/sitemap.xml`.
+
 ## 2026-08-08
 - **Calculadora (CRO)**: Implementación de la comparativa de ISR entre RESICO y el Régimen General (honorarios/actividad empresarial) en el componente `<TaxCalculator />`. Añade la tarifa mensual del ISR 2026 (Art. 96 LISR, Anexo 8 RMF) y la función `calculateGeneralRegimeTax` en `lib/tax-calculator.ts`.
 - **Cálculo Fiscal**: Motor del Régimen General con deducciones configurables vía slider de gastos deducibles (0-80%, 20% por defecto), retención del 10% de ISR a persona moral y manejo de saldo a favor (`isrNeto` acotado a 0).
