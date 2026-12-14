@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
+import { PRIVACY_URL } from "@/lib/consent";
 
 const SOCIAL_LINKS = [
   {
@@ -56,8 +57,16 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="text-[10px] tracking-tight text-secondary/40">
-              © {new Date().getFullYear()} TODOS LOS DERECHOS RESERVADOS
+            <div className="space-y-2 text-[10px] tracking-tight text-secondary/40">
+              <Link
+                href={PRIVACY_URL}
+                className="block hover:text-white transition-colors uppercase"
+              >
+                Aviso de privacidad
+              </Link>
+              <div>
+                © {new Date().getFullYear()} TODOS LOS DERECHOS RESERVADOS
+              </div>
             </div>
           </div>
 

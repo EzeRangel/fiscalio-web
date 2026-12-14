@@ -1,6 +1,6 @@
 # Fiscalio Web Context
 
-This context defines the business domain for the Fiscalio tax calculator, which computes Mexican RESICO taxes (ISR and IVA) for freelancers.
+This context defines the business domain for Fiscalio: the RESICO tax calculator, which computes Mexican ISR and IVA for freelancers, and the lead capture flows around it.
 
 ## Language
 
@@ -43,5 +43,35 @@ _Avoid_: Utilidad neta real, capital disponible, neto final
 **Depósito bancario**:
 The gross amount deposited by the client into the freelancer's bank account, which includes the subtotal plus IVA minus any applicable withholdings (retenciones).
 _Avoid_: Depósito neto, total depositado, saldo recibido
+
+## Leads and consent
+
+**Lead**:
+A person who has given Fiscalio their email for a specific purpose (waitlist, guide, template or report), with or without Marketing consent.
+_Avoid_: subscriber, user, contact
+
+**Waitlist**:
+The signup flow for early access to the beta. It is not a synonym for Lead.
+_Avoid_: lead list, database
+
+**Source**:
+The campaign or content variant that produced a Lead, used for attribution.
+_Avoid_: channel, origin, UTM
+
+**Cohort**:
+The set of Leads that share a Source.
+_Avoid_: segment, campaign
+
+**Marketing consent**:
+A Lead's explicit, optional permission to receive marketing email. It is distinct from the transactional email that fulfills the Lead's request.
+_Avoid_: subscription, implicit opt-in
+
+**Subscription**:
+The ongoing state of receiving marketing email, which can be revoked independently of the Lead's historical Marketing consent.
+_Avoid_: consent, lead
+
+**Lead magnet**:
+A free resource (guide, template or tax report) given in exchange for an email. Requesting a Lead magnet does not constitute Marketing consent.
+_Avoid_: newsletter, subscription
 
 
