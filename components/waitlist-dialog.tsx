@@ -1,6 +1,13 @@
 "use client";
 
-import { FormEventHandler, useEffect, useRef, useTransition } from "react";
+import {
+  FormEventHandler,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import {
   redirect,
@@ -17,9 +24,12 @@ import {
 } from "./ui/dialog";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
+import { Checkbox } from "./ui/checkbox";
 import { signupWaitlist } from "@/actions/signupWaitlist";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
+import { MARKETING_CONSENT_TEXT, PRIVACY_URL } from "@/lib/consent";
+import { resolveWaitlistSource } from "@/lib/waitlist-source";
 
 const CONTEXTUAL_COPY: Record<
   string,
@@ -68,9 +78,13 @@ export function WaitlistDialog() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
+  const [marketingConsent, setMarketingConsent] = useState(false);
 
   const query = searchParams.get("dialog");
-  const source = searchParams.get("source") || "direct";
+  const source = resolveWaitlistSource(
+    searchParams.get("source") ?? undefined,
+    "direct",
+  );
   const open = !!query && query === "open";
   const hasTrackedOpen = useRef(false);
 
@@ -99,7 +113,8 @@ export function WaitlistDialog() {
     startTransition(async () => {
       const response = await signupWaitlist({
         email: formElements.email.value,
-        source: source,
+        source,
+        marketingConsent,
       });
 
       if (response?.error || !response.record) {
@@ -114,6 +129,7 @@ export function WaitlistDialog() {
         trackEvent("waitlist_signup", {
           method: "email",
           signup_source: source,
+          marketing_consent: marketingConsent,
           page_path: pathname,
         });
         redirect(`/signup/thank-you?id=${response.record}&source=${source}`);
@@ -139,6 +155,7 @@ export function WaitlistDialog() {
         } else {
           params.delete("dialog");
           params.delete("source");
+          setMarketingConsent(false);
         }
 
         router.push(`${pathname}?${params.toString()}`, { scroll: false });
@@ -170,6 +187,31 @@ export function WaitlistDialog() {
               className="h-12 rounded-none border-2 font-mono text-sm"
             />
           </div>
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id="waitlist-marketing-consent"
+              checked={marketingConsent}
+              onCheckedChange={(value) => setMarketingConsent(value === true)}
+              disabled={isPending}
+              className="mt-0.5"
+            />
+            <div className="text-[11px] leading-relaxed text-muted-foreground">
+              <label
+                htmlFor="waitlist-marketing-consent"
+                className="cursor-pointer"
+              >
+                {MARKETING_CONSENT_TEXT}
+              </label>{" "}
+              <Link
+                href={PRIVACY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                Aviso de privacidad
+              </Link>
+            </div>
+          </div>
           <Button
             type="submit"
             className="w-full h-12 text-xs tracking-[0.2em] rounded-none font-bold uppercase"
@@ -182,7 +224,7 @@ export function WaitlistDialog() {
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800">
             <p className="text-[10px] text-muted-foreground leading-relaxed tracking-wide uppercase">
               * Recibirás un email de confirmación y acceso a la guía RESICO
-              gratuita.
+              gratuita. El boletín solo si marcas la casilla.
             </p>
           </div>
         </form>

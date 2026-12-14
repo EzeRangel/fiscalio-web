@@ -2,7 +2,7 @@ const SOURCE_PATTERN = /^[a-z0-9_]{1,64}$/;
 
 export function resolveWaitlistSource(
   value: string | string[] | undefined,
-  fallback = "calculator",
+  fallback = "direct",
 ): string {
   const candidate = Array.isArray(value) ? value[0] : value;
   if (!candidate) return fallback;

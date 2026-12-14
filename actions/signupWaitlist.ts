@@ -4,22 +4,30 @@ import { Resend } from "resend";
 import { delay } from "@/lib/utils";
 import { EmailTemplate } from "@/components/emails/email-thankyou";
 import { EmailExportTemplate } from "@/components/emails/email-export-template";
-import { saveToWaitlist } from "@/lib/airtable";
+import { saveLead } from "@/lib/airtable";
+import { resolveWaitlistSource } from "@/lib/waitlist-source";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 interface SignupWaitlistRequest {
   email: string;
   source?: string;
+  marketingConsent?: boolean;
 }
 
 export async function signupWaitlist(params: SignupWaitlistRequest) {
   try {
     await delay(2);
 
-    const record = await saveToWaitlist(params.email);
+    const source = resolveWaitlistSource(params.source, "direct");
 
-    const isExportSource = params.source === "blog_exportacion_servicios";
+    const record = await saveLead({
+      email: params.email,
+      source,
+      marketingConsent: params.marketingConsent,
+    });
+
+    const isExportSource = source === "blog_exportacion_servicios";
     const emailSubject = isExportSource
       ? "Confirmación: Aquí tienes tu Plantilla de Factura Extranjera"
       : "Confirmación: ya estás en la lista de espera de Fiscalio";

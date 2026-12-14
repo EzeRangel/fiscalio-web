@@ -26,14 +26,17 @@ function CtaWithSource() {
 
   return (
     <CtaLink
-      source={resolveWaitlistSource(params.get("source") ?? undefined)}
+      source={resolveWaitlistSource(
+        params.get("source") ?? undefined,
+        "calculadora_resico",
+      )}
     />
   );
 }
 
 export function WaitlistCta() {
   return (
-    <Suspense fallback={<CtaLink source="calculator" />}>
+    <Suspense fallback={<CtaLink source="calculadora_resico" />}>
       <CtaWithSource />
     </Suspense>
   );

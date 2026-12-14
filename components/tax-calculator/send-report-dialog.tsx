@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useTransition } from "react";
+import Link from "next/link";
 import { ArrowRightIcon, MailIcon } from "lucide-react";
 import {
   Dialog,
@@ -11,10 +12,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { sendTaxReport } from "@/actions/sendTaxReport";
 import { toast } from "sonner";
 import { CalculoResult, TipoIngreso, TipoCliente } from "@/lib/tax-calculator";
 import { sendGAEvent } from "@next/third-parties/google";
+import { MARKETING_CONSENT_TEXT, PRIVACY_URL } from "@/lib/consent";
 
 interface SendReportDialogProps {
   open: boolean;
@@ -35,6 +38,7 @@ export function SendReportDialog({
 }: SendReportDialogProps) {
   const [isPending, startTransition] = useTransition();
   const [email, setEmail] = useState("");
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const hasTrackedRequest = useRef(false);
 
   useEffect(() => {
@@ -58,6 +62,7 @@ export function SendReportDialog({
         tipoIngreso,
         tipoCliente,
         date,
+        marketingConsent,
       });
 
       if (response?.error) {
@@ -68,18 +73,26 @@ export function SendReportDialog({
         sendGAEvent("event", "tax_report_sent", {
           tipo_ingreso: tipoIngreso,
           tipo_cliente: tipoCliente,
+          marketing_consent: marketingConsent,
         });
         toast.success("Informe enviado", {
           description: `Hemos enviado el reporte a ${email}. Revisa tu bandeja de entrada.`,
         });
         onOpenChange(false);
         setEmail("");
+        setMarketingConsent(false);
       }
     });
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) setMarketingConsent(false);
+        onOpenChange(nextOpen);
+      }}
+    >
       <DialogContent className="sm:max-w-md rounded-none border border-border font-sans bg-card">
         <DialogHeader className="space-y-3">
           <DialogTitle className="text-xl font-semibold tracking-tight font-display text-foreground">
@@ -109,6 +122,32 @@ export function SendReportDialog({
             />
           </div>
 
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id="report-marketing-consent"
+              checked={marketingConsent}
+              onCheckedChange={(value) => setMarketingConsent(value === true)}
+              disabled={isPending}
+              className="mt-0.5"
+            />
+            <div className="text-[11px] leading-relaxed text-muted-foreground">
+              <label
+                htmlFor="report-marketing-consent"
+                className="cursor-pointer"
+              >
+                {MARKETING_CONSENT_TEXT}
+              </label>{" "}
+              <Link
+                href={PRIVACY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                Aviso de privacidad
+              </Link>
+            </div>
+          </div>
+
           <Button
             type="submit"
             className="w-full h-11 text-xs tracking-[0.1em] rounded-none font-bold uppercase"
@@ -120,7 +159,8 @@ export function SendReportDialog({
 
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900/50 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-none font-sans">
             <p className="text-[10px] text-muted-foreground leading-relaxed tracking-wide uppercase">
-              * Al solicitar tu reporte, te suscribes de forma gratuita a nuestra lista de espera y boletín para recibir contenido y herramientas exclusivas de RESICO.
+              * Te enviaremos tu reporte a este correo. Si además quieres recibir
+              novedades y contenido de Fiscalio, marca la casilla de marketing.
             </p>
           </div>
         </form>
