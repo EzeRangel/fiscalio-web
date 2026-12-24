@@ -119,6 +119,9 @@ export default function LandingPage() {
                   VER DEMO
                 </Button> */}
               </div>
+              <p className="text-xs text-muted-foreground tracking-wide">
+                Compatible con Windows y Mac con procesador Intel.
+              </p>
             </div>
           </div>
 
@@ -574,6 +577,9 @@ export default function LandingPage() {
               <p className="text-[10px] text-muted-foreground tracking-wide text-center">
                 Sin pago ahora. Sin compromisos. Recibes la guía RESICO gratuita
                 al unirte.
+              </p>
+              <p className="text-[10px] text-muted-foreground tracking-wide text-center">
+                Compatible con Windows y Mac con procesador Intel.
               </p>
             </div>
           </div>
