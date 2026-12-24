@@ -4,7 +4,7 @@ Hola {{nombre}},
 
 Te escribo personalmente porque fuiste de las primeras personas en registrarte en la lista de espera de Fiscalio.
 
-La versión Beta para Mac y Windows ya está lista. Estoy abriendo el acceso a Early Adopters con estos beneficios:
+La versión Beta para Mac (solo Intel) y Windows ya está lista. Estoy abriendo el acceso a Early Adopters con estos beneficios:
 
 1. Precio de Fundador congelado de por vida: $419 MXN + IVA (frente al precio de lanzamiento público).
 2. Sesión 1 a 1 de configuración (30 min): Nos conectamos por Google Meet. Configuramos la app juntos, organizamos tus XMLs del SAT y dejamos listo tu cálculo del mes.

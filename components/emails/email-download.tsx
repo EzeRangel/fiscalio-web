@@ -18,7 +18,6 @@ interface EmailDownloadTemplateProps {
   hashes?: {
     win?: string;
     mac?: string;
-    macArm?: string;
   };
 }
 
@@ -115,7 +114,7 @@ export default function EmailDownloadTemplate({
           <Heading style={h1}>Gracias por apoyar a Fiscalio</Heading>
           <Text style={body}>
             Tu pago fue confirmado. Ya puedes descargar Fiscalio para Windows o
-            macOS desde el siguiente enlace:
+            macOS (solo Macs con procesador Intel) desde el siguiente enlace:
           </Text>
           <Section>
             <Button href={downloadUrl} style={button}>
@@ -130,7 +129,7 @@ export default function EmailDownloadTemplate({
               Compara el hash SHA-256 del instalador descargado contra estos
               valores:
             </Text>
-            {(hashes?.win || hashes?.mac || hashes?.macArm) && (
+            {(hashes?.win || hashes?.mac) && (
               <div>
                 {hashes?.win && (
                   <Text style={{ ...mono, fontWeight: 600 }}>
@@ -144,15 +143,9 @@ export default function EmailDownloadTemplate({
                     <span style={{ fontWeight: 400 }}>{hashes.mac}</span>
                   </Text>
                 )}
-                {hashes?.macArm && (
-                  <Text style={{ ...mono, fontWeight: 600 }}>
-                    macOS Apple Silicon:{" "}
-                    <span style={{ fontWeight: 400 }}>{hashes.macArm}</span>
-                  </Text>
-                )}
               </div>
             )}
-            {!hashes?.win && !hashes?.mac && !hashes?.macArm && (
+            {!hashes?.win && !hashes?.mac && (
               <Text style={{ ...mono, margin: "0" }}>
                 Los hashes también están disponibles en la página de descarga.
               </Text>

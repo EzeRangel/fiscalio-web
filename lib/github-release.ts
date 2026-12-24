@@ -59,19 +59,9 @@ export async function fetchAssetStream(
 
 export function findInstallerAsset(
   release: GithubRelease | null,
-  platform: "win" | "mac" | "mac-arm64",
+  platform: "win" | "mac",
 ): GithubAsset | null {
   if (!release) return null;
-  if (platform === "mac-arm64") {
-    return (
-      release.assets.find(
-        (asset) =>
-          asset.name.toLowerCase().endsWith(".dmg") &&
-          asset.name.toLowerCase().includes("arm64") &&
-          !asset.name.toLowerCase().includes("latest.yml"),
-      ) ?? null
-    );
-  }
   const isMac = platform === "mac";
   return (
     release.assets.find(
