@@ -37,6 +37,10 @@ export function rememberCampaignParams(): void {
   if (typeof window === "undefined") return;
   const params = readCampaignParams(window.location.search);
   if (Object.keys(params).length === 0) return;
+  storeCampaignParams(params);
+}
+
+export function storeCampaignParams(params: EventParams): void {
   try {
     sessionStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(params));
   } catch {

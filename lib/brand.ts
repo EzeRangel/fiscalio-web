@@ -275,7 +275,7 @@ export const VOICE_REWRITES: [string, string, string][] = [
   ],
   [
     "Agenda una demo",
-    "Sesión gratuita de 15 minutos",
+    "Sesión gratuita de 30 minutos",
     "Describe lo que se recibe",
   ],
   [

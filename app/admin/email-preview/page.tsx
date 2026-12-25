@@ -3,6 +3,7 @@
 import * as React from "react";
 import { render } from "@react-email/render";
 import { EmailTemplate } from "@/components/emails/email-thankyou";
+import { EmailSessionTemplate } from "@/components/emails/email-thankyou-session";
 import { EmailExportTemplate } from "@/components/emails/email-export-template";
 import { EmailUpdateTemplate } from "@/components/emails/email-update";
 import EmailDownloadTemplate from "@/components/emails/email-download";
@@ -12,14 +13,30 @@ import { productUpdates, getUpdateComponent } from "@/lib/updates";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CopyIcon } from "lucide-react";
+import type { SignupIntent } from "@/lib/signup-intent";
+
+const THANK_YOU_VARIANTS: { intent: SignupIntent; label: string }[] = [
+  { intent: "session", label: "Sesión / Borrador RESICO" },
+  { intent: "template", label: "Exportación / Plantilla" },
+  { intent: "guide", label: "Guía RESICO" },
+];
+
+const THANK_YOU_ELEMENTS: Record<SignupIntent, React.ReactElement> = {
+  session: (
+    <EmailSessionTemplate
+      recordId="rec123"
+      bookingUrl="https://fiscalio.app/signup/thank-you?id=rec123&source=direct&placement=signup_email"
+    />
+  ),
+  template: <EmailExportTemplate email="test@example.com" recordId="rec123" />,
+  guide: <EmailTemplate email="test@example.com" recordId="rec123" />,
+};
 
 export default function EmailPreviewPage() {
   const [activeTab, setActiveTab] = React.useState<"thank-you" | "update" | "download">(
     "update"
   );
-  const [thankYouSource, setThankYouSource] = React.useState<"direct" | "blog_exportacion_servicios">(
-    "direct"
-  );
+  const [thankYouIntent, setThankYouIntent] = React.useState<SignupIntent>("session");
   const [selectedUpdateSlug, setSelectedUpdateSlug] = React.useState<string>(
     productUpdates[productUpdates.length - 1]?.slug || ""
   );
@@ -70,9 +87,7 @@ export default function EmailPreviewPage() {
       try {
         let element;
         if (activeTab === "thank-you") {
-          element = thankYouSource === "blog_exportacion_servicios"
-            ? <EmailExportTemplate email="test@example.com" recordId="rec123" />
-            : <EmailTemplate email="test@example.com" recordId="rec123" />;
+          element = THANK_YOU_ELEMENTS[thankYouIntent];
         } else if (activeTab === "download") {
           element = (
             <EmailDownloadTemplate
@@ -102,7 +117,7 @@ export default function EmailPreviewPage() {
     }
 
     updatePreview();
-  }, [activeTab, selectedUpdateSlug, sandboxData, thankYouSource, downloadData]);
+  }, [activeTab, selectedUpdateSlug, sandboxData, thankYouIntent, downloadData]);
 
   return (
     <div className="flex flex-col h-screen bg-zinc-50">
@@ -165,26 +180,19 @@ export default function EmailPreviewPage() {
                 Variante Thank You
               </h2>
               <div className="flex flex-col gap-2">
-                <button
-                  onClick={() => setThankYouSource("direct")}
-                  className={`w-full text-left px-3 py-2.5 text-xs font-medium rounded-md transition-colors ${
-                    thankYouSource === "direct"
-                      ? "bg-zinc-900 text-white"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
-                  }`}
-                >
-                  General / Guía RESICO
-                </button>
-                <button
-                  onClick={() => setThankYouSource("blog_exportacion_servicios")}
-                  className={`w-full text-left px-3 py-2.5 text-xs font-medium rounded-md transition-colors ${
-                    thankYouSource === "blog_exportacion_servicios"
-                      ? "bg-zinc-900 text-white"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
-                  }`}
-                >
-                  Exportación / Plantilla
-                </button>
+                {THANK_YOU_VARIANTS.map((variant) => (
+                  <button
+                    key={variant.intent}
+                    onClick={() => setThankYouIntent(variant.intent)}
+                    className={`w-full text-left px-3 py-2.5 text-xs font-medium rounded-md transition-colors ${
+                      thankYouIntent === variant.intent
+                        ? "bg-zinc-900 text-white"
+                        : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                    }`}
+                  >
+                    {variant.label}
+                  </button>
+                ))}
               </div>
             </div>
           ) : activeTab === "download" ? (

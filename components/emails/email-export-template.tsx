@@ -177,7 +177,7 @@ export function EmailExportTemplate({ email, recordId }: EmailExportTemplateProp
               Aquí tienes la plantilla para facturar al extranjero.
             </Heading>
             <Text style={introText}>
-              Hola, tu registro ha sido exitoso. Te enviamos la plantilla solicitada y hemos guardado tu lugar para la beta privada de Fiscalio.
+              Hola, tu registro ha sido exitoso. Te enviamos la plantilla solicitada.
             </Text>
           </Section>
 

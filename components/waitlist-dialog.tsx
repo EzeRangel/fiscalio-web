@@ -27,50 +27,44 @@ import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { signupWaitlist } from "@/actions/signupWaitlist";
 import { toast } from "sonner";
-import { trackEvent } from "@/lib/analytics";
+import { getCampaignParams, trackEvent } from "@/lib/analytics";
+import { sanitizeUtmParams } from "@/lib/campaign-params";
 import { MARKETING_CONSENT_TEXT, PRIVACY_URL } from "@/lib/consent";
+import { rememberSignupEmail } from "@/lib/signup-email-storage";
+import { getSignupIntent, type SignupIntent } from "@/lib/signup-intent";
 import { resolveWaitlistSource } from "@/lib/waitlist-source";
 
-const CONTEXTUAL_COPY: Record<
-  string,
-  { title: string; description: string; buttonText: string }
+const INTENT_COPY: Record<
+  SignupIntent,
+  { title: string; description: string; buttonText: string; note: string }
 > = {
-  modelo_3_bovedas: {
-    title: "Separa cada depósito en 3 bóvedas",
+  session: {
+    title: "Prepara tu borrador gratis",
     description:
-      "Únete a la beta privada de Fiscalio y calcula el IVA, el ISR y tu Neto Real de cada cobro. Lo que queda en tu cuenta principal ya es tuyo.",
-    buttonText: "Unirme a la beta privada",
+      "Sesión gratuita de 30 minutos. Elige un horario y armamos el borrador de tu declaración mensual con tus CFDIs.",
+    buttonText: "Continuar",
+    note: "Te enviaremos un correo para elegir tu horario y la guía RESICO gratuita. El boletín, solo si marcas la casilla.",
   },
-  modelo_retenciones: {
-    title: "Te depositan menos, no te pagaron menos",
-    description:
-      "Únete a la beta privada de Fiscalio y calcula la retención de ISR e IVA de cada factura a una empresa. Lo que tu cliente te retiene no se pierde: cuenta como pago de tus impuestos del mes.",
-    buttonText: "Unirme a la beta privada",
-  },
-  blog_sat_no_precarga: {
-    title: "Evita los errores del SAT",
-    description:
-      "Únete a la beta privada de Fiscalio. Conectamos tus facturas y auditamos tus XMLs automáticamente para que no declares con errores.",
-    buttonText: "Unirme a la beta privada",
-  },
-  blog_pue_vs_ppd: {
-    title: "Facturado no es cobrado",
-    description:
-      "Únete a la beta privada de Fiscalio y concilia tus facturas PUE y PPD: qué ingresos ya cuentan para el SAT y cuáles siguen abiertos.",
-    buttonText: "Unirme a la beta privada",
-  },
-  blog_exportacion_servicios: {
+  template: {
     title: "Descarga la plantilla de exportación",
     description:
-      "Ingresa tu correo para recibir la plantilla CFDI 4.0 perfecta para facturar al extranjero a tasa 0% y unirte a la beta de Fiscalio.",
+      "Ingresa tu correo para recibir la plantilla CFDI 4.0 para facturar servicios al extranjero con IVA 0%.",
     buttonText: "Descargar plantilla gratis",
+    note: "Te enviaremos un correo con la plantilla. El boletín, solo si marcas la casilla.",
   },
-  blog_declaracion_mensual: {
-    title: "Declara en 5 minutos sin errores",
-    description:
-      "En Fiscalio leemos tus facturas y te decimos qué casillas llenar del portal del SAT. Únete a la beta para tener tranquilidad fiscal.",
-    buttonText: "Solicitar acceso a la beta",
+  guide: {
+    title: "Recibe la guía RESICO",
+    description: "Te enviamos la guía práctica en PDF a tu correo.",
+    buttonText: "Recibir la guía",
+    note: "Te enviaremos un correo con la guía RESICO gratuita. El boletín, solo si marcas la casilla.",
   },
+};
+
+const SESSION_TITLES: Record<string, string> = {
+  modelo_3_bovedas: "Separa cada depósito en 3 bóvedas",
+  modelo_retenciones: "Te depositan menos, no te pagaron menos",
+  blog_sat_no_precarga: "Evita los errores del SAT",
+  blog_pue_vs_ppd: "Facturado no es cobrado",
 };
 
 export function WaitlistDialog() {
@@ -111,10 +105,12 @@ export function WaitlistDialog() {
     };
 
     startTransition(async () => {
+      const email = formElements.email.value;
       const response = await signupWaitlist({
-        email: formElements.email.value,
+        email,
         source,
         marketingConsent,
+        utms: sanitizeUtmParams(getCampaignParams()),
       });
 
       if (response?.error || !response.record) {
@@ -132,17 +128,16 @@ export function WaitlistDialog() {
           marketing_consent: marketingConsent,
           page_path: pathname,
         });
+        rememberSignupEmail(email);
         redirect(`/signup/thank-you?id=${response.record}&source=${source}`);
       }
     });
   };
 
-  const copy = CONTEXTUAL_COPY[source] || {
-    title: "Únete a la beta privada",
-    description:
-      "Regístrate para recibir acceso anticipado a la beta privada de Fiscalio y asegurar tu precio fundador.",
-    buttonText: "Solicitar acceso a la beta",
-  };
+  const intent = getSignupIntent(source);
+  const copy = INTENT_COPY[intent];
+  const title =
+    (intent === "session" && SESSION_TITLES[source]) || copy.title;
 
   return (
     <Dialog
@@ -164,7 +159,7 @@ export function WaitlistDialog() {
       <DialogContent className="sm:max-w-md rounded-none border-2">
         <DialogHeader className="space-y-4">
           <DialogTitle className="text-2xl font-medium tracking-tight font-display">
-            {copy.title}
+            {title}
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground leading-relaxed tracking-wide font-display">
             {copy.description}
@@ -223,8 +218,7 @@ export function WaitlistDialog() {
 
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800">
             <p className="text-[10px] text-muted-foreground leading-relaxed tracking-wide uppercase">
-              * Recibirás un email de confirmación y acceso a la guía RESICO
-              gratuita. El boletín solo si marcas la casilla.
+              * {copy.note}
             </p>
           </div>
         </form>
