@@ -70,10 +70,9 @@ export function EmailSessionTemplate({
           </Text>
           <Text style={paragraph}>
             {bookingUrl
-              ? "El siguiente paso es elegir un horario."
-              : "Responde este correo y acordamos un horario."}{" "}
-            En una sesión gratuita de 30 minutos armamos el borrador de tu
-            declaración mensual con tus CFDIs.
+              ? "Si aún no agendas tu sesión gratuita de 30 minutos, puedes hacerlo aquí. En ella armamos"
+              : "Responde este correo y acordamos un horario. En una sesión gratuita de 30 minutos armamos"}{" "}
+            el borrador de tu declaración mensual con tus CFDIs.
           </Text>
           {bookingUrl && (
             <Section style={{ margin: "0 0 24px" }}>

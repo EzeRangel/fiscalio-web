@@ -53,7 +53,7 @@ function buildConfirmation(
 ): { subject: string; react: ReactElement } {
   if (intent === "session") {
     return {
-      subject: "Elige tu sesión para preparar tu borrador RESICO",
+      subject: "Tu sesión gratuita para preparar tu borrador RESICO",
       react: EmailSessionTemplate({
         recordId: record,
         bookingUrl: buildBookingUrl(record, source, utms),
