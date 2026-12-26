@@ -43,8 +43,8 @@ Las resuelve Ezequiel. El agente no las da por hechas.
 
 - [x] **Release de la app.** v1.0.7 ya genera el borrador, pero marca como `invalid` toda factura con advertencia y la declaración solo suma las `active`. Una factura a persona moral sin retención de ISR de 1.25% queda fuera del borrador. El arreglo es `3a13530` en `fiscalio-app`, posterior al tag `v1.0.07`. Publicar un release que lo incluya, instalarlo en `/Applications` (es la app que abre `demo:reset`) y comprobar un borrador con ese caso.
 - [x] **Procedimiento de CFDIs** probado una vez de principio a fin con datos de ejemplo (ver [Manejo de CFDIs](#manejo-de-cfdis)).
-- [ ] **Aviso de privacidad.** Hoy declara solo el correo electrónico. Agregar los datos de la reserva, el teléfono opcional y los CFDIs (que incluyen datos de clientes y proveedores del lead): finalidad, recepción por correo, proveedores que intervienen y eliminación al terminar la sesión. Si cambia `CONSENT_VERSION`, actualizar ambos lugares. Texto final a cargo de Ezequiel.
-- [ ] **Cal.com, evento `demo-fiscalio`:**
+- [x] **Aviso de privacidad.** Hoy declara solo el correo electrónico. Agregar los datos de la reserva, el teléfono opcional y los CFDIs (que incluyen datos de clientes y proveedores del lead): finalidad, recepción por correo, proveedores que intervienen y eliminación al terminar la sesión. Si cambia `CONSENT_VERSION`, actualizar ambos lugares. Texto final a cargo de Ezequiel.
+- [x] **Cal.com, evento `demo-fiscalio`:**
   - 30 minutos, título “Sesión gratuita de 30 minutos”, sin la palabra “demo”;
   - pregunta obligatoria: “¿Estás en RESICO como persona física y emites tus propias facturas?”;
   - pregunta obligatoria: “¿Qué mes quieres preparar?”;
@@ -53,14 +53,14 @@ Las resuelve Ezequiel. El agente no las da por hechas.
   - confirmación con cómo descargar los XML del SAT y la instrucción de enviarlos a `ezequiel@fiscalio.app` a más tardar 24 horas antes;
   - aviso mínimo de 48 horas para reservar, para que dé tiempo de enviarlos;
   - disponibilidad revisada para el 4–15 de enero.
-- [ ] **`CAL_COM_DEMO_URL`** existe en producción y staging. No confundir con `CAL_COM_BOOKING_URL`.
-- [ ] **Instalación** de la app probada en macOS y Windows desde una descarga real. Comprometida por Ezequiel, junto con Cal.com, antes del 4 de enero.
+- [x] **`CAL_COM_DEMO_URL`** existe en producción y staging. No confundir con `CAL_COM_BOOKING_URL`.
+- [x] **Instalación** de la app probada en macOS y Windows desde una descarga real. Comprometida por Ezequiel, junto con Cal.com, antes del 4 de enero.
 
 ### Antes de desplegar la Fase 2
 
-- [ ] Stripe cobra $486.00 y el Payment Link acepta `client_reference_id`.
-- [ ] El precio público de $599 se comunica siempre como “IVA incluido”.
-- [ ] Features y captura aprobadas (ver sección 11).
+- [x] Stripe cobra $486.00 y el Payment Link acepta `client_reference_id`.
+- [x] El precio público de $599 se comunica siempre como “IVA incluido”.
+- [ ] Features y escenas de producto aprobadas (ver sección 11). Actualización 2026-12-26: la captura se sustituye por componentes de la app portados y animados. La entrega 1 lleva los textos y el borrador en el hero; la entrega 2, carga de XML, clasificación y lista negra del SAT.
 - [ ] Retirados o verificados los claims de la sección 12.
 - [ ] Una sola versión para comunicar. Ventas dice v0.7 y la app va en v1.0.7. Mientras tanto, usar “versión temprana”, sin número.
 
@@ -268,7 +268,7 @@ Publicar primero hero, precio, FAQ y claims. El rediseño de otras secciones esp
 - **CTA principal:** “Prepara tu borrador gratis”. En la navegación: “AGENDAR”.
 - **Metadata:** actualizar título y descripción de la página con la misma oferta, conservando “RESICO” y “CFDI”.
 - **Proceso:** cargar los XML; revisar la clasificación sugerida; obtener el borrador con ISR, IVA y retenciones. Quitar “Memoria adaptativa” y “Eventualmente sabrá…”.
-- **PUE/PPD:** explicar que facturado no es cobrado.
+- **PUE/PPD:** explicar que facturado no es cobrado. Actualización 2026-12-26: Ezequiel decidió no incluirlo en el home.
 - **Captura:** mostrar el borrador, no la lista de facturas. `snapshot.png` es de abril y `detalle-declaracion.png` no muestra la línea de IVA retenido. Pedir una captura nueva, con datos de ejemplo y cifras coherentes.
 - **CTA final:** “Prepara tu borrador del mes”. Nota: “Sesión gratuita de 30 minutos. Si decides seguir, el precio beta es de $486 IVA incluido, pago único.”
 

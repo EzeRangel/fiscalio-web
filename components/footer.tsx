@@ -39,8 +39,7 @@ export default function Footer() {
             </div>
             <p className="text-[10px] leading-relaxed text-secondary/60 uppercase max-w-xs">
               Fiscalio no sustituye a un contador. Te ayuda a tener tu
-              información fiscal en orden para que declarar sea un trámite de 5
-              minutos.
+              información fiscal en orden.
             </p>
             <ul className="flex items-center gap-5">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (

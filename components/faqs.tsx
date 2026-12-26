@@ -5,24 +5,39 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "¿Me cobran algo por unirme a la beta?",
+    question: "¿La sesión tiene costo?",
     answer:
-      "No. Solicitar acceso a la beta es gratis. Pagas solo cuando el producto esté listo (si decides comprar).",
+      "No. Pagas solo si después decides usar Fiscalio.",
   },
   {
-    question: "¿Está garantizado el descuento?",
+    question: "¿Cuánto cuesta Fiscalio?",
     answer:
-      "Sí. Tienes asegurado el precio fundador de $419 MXN por unirte a la beta. Tendrás 48 horas para comprar una vez que tu acceso esté listo.",
+      "Durante la beta, $486 IVA incluido, en un solo pago y sin mensualidad. Al lanzamiento público costará $599 IVA incluido.",
   },
   {
-    question: "¿Qué recibo al unirme?",
+    question: "¿Qué me llevo de la sesión?",
     answer:
-      "Una 'Guía práctica para RESICO 2026' en PDF. Updates cada 2 semanas con progreso real. Link prioritario de compra 2 semanas antes del lanzamiento público.",
+      "El borrador de tu declaración mensual y la guía RESICO. El borrador se revisa antes de presentarlo; Fiscalio no declara por ti.",
   },
   {
-    question: "¿Cuándo podré probar la beta?",
+    question: "¿Qué necesito tener listo?",
     answer:
-      "Estamos liberando accesos progresivamente. Recibirás un email en cuanto tu cuenta esté lista. Updates cada 2 semanas hasta entonces.",
+      "Envía los XML del mes por correo a más tardar 24 horas antes y ten claro qué facturas ya cobraste.",
+  },
+  {
+    question: "¿Qué pasa con mis CFDIs?",
+    answer:
+      "Me los envías por correo y los uso solo para preparar tu borrador, en una instalación temporal de Fiscalio en mi computadora. Al terminar la sesión elimino los archivos, el correo con el que los enviaste y esa instalación. Si después usas Fiscalio, la app guarda tus datos en tu propia computadora.",
+  },
+  {
+    question: "¿Puedo usarlo si tengo contador?",
+    answer:
+      "Sí, para ordenar tu información. La sesión es para quien prepara su propia declaración.",
+  },
+  {
+    question: "¿Por qué hay horarios limitados?",
+    answer:
+      "Porque yo, Ezequiel, atiendo cada sesión personalmente.",
   },
   {
     question: "¿Qué pasa cuando salga la versión 2.0?",
@@ -32,12 +47,7 @@ const faqs = [
   {
     question: "¿Incluye soporte técnico?",
     answer:
-      "No. El precio bajo es posible porque no hay equipo de soporte. Incluye documentación completa y FAQ.",
-  },
-  {
-    question: "¿Por qué hay cupo limitado en la beta?",
-    answer:
-      "Quiero feedback directo durante la beta privada. Por eso estamos liberando accesos progresivamente con precio fundador. Al lanzamiento público, el precio subirá a $599.",
+      "No hay un equipo de soporte dedicado. Si compras Fiscalio, te ayudo a instalarlo: por correo o en una videollamada corta. Escríbeme a ezequiel@fiscalio.app. Funciona en Windows y en Mac con procesador Intel.",
   },
 ];
 

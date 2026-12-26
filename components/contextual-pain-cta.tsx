@@ -109,7 +109,7 @@ export function ContextualPainCTA({
       {/* CTA Button Row */}
       <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
         <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider">
-          {variant === "resource" ? "* PDF descargable inmediato tras registro" : "* Beta privada con cupo limitado"}
+          {variant === "resource" ? "* PDF descargable inmediato tras registro" : "* Sesión gratuita de 30 minutos"}
         </p>
         <Link href={href} scroll={false} className="w-full sm:w-auto">
           <Button

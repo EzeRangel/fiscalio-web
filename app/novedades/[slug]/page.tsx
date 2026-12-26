@@ -94,18 +94,18 @@ export default async function UpdatePage({ params }: PageProps) {
             {/* In-page CTA for Waitlist */}
             <div className="w-full max-w-[600px] mt-12 p-8 border-2 border-dashed border-border bg-accent-rust/[0.02] text-center space-y-6">
               <span className="text-[10px] tracking-[0.2em] font-mono text-accent-rust uppercase block">
-                Únete a la beta privada
+                Sesión gratuita de 30 minutos
               </span>
               <h3 className="text-xl font-display font-medium tracking-tight">
-                ¿Quieres probar estas novedades antes que nadie?
+                Tu borrador RESICO del mes, con tus CFDIs
               </h3>
               <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                Estamos construyendo Fiscalio en público. Asegura tu lugar en la lista de espera y obtén acceso prioritario y el precio fundador exclusivo.
+                Elige un horario y armamos el borrador de tu declaración mensual. Sin e.firma, sin contraseñas y sin obligación de comprar.
               </p>
               <div>
                 <Link href={`?dialog=open&source=novedad_${slug.replaceAll("-", "_")}`} scroll={false}>
                   <Button className="text-xs tracking-[0.15em] h-11 px-8 rounded-none uppercase">
-                    Reservar mi Lugar
+                    Prepara tu borrador gratis
                     <ArrowRightIcon className="h-3.5 w-3.5 ml-3" />
                   </Button>
                 </Link>

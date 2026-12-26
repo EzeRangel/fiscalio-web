@@ -231,9 +231,9 @@ export default function BlogPage() {
                 <Suspense>
                   <ContextualPainCTA
                     variant="warning"
-                    title="Cuidado con pagar impuestos de más"
-                    description="Si emites facturas PUE que te van a pagar el próximo mes, el SAT asumirá que ya tienes el dinero hoy. Te tocará pagar impuestos con dinero que aún no tienes en la bolsa. Fiscalio audita tu flujo de efectivo en tiempo real para evitar que regales dinero."
-                    buttonText="Proteger mi dinero"
+                    title="Facturado no es cobrado"
+                    description="Una factura PUE cuenta como cobrada este mes, aunque el pago llegue el siguiente. En una sesión gratuita de 30 minutos armamos el borrador de tu declaración mensual y revisamos qué facturas entran."
+                    buttonText="Prepara tu borrador gratis"
                     source="blog_pue_vs_ppd"
                   />
                 </Suspense>

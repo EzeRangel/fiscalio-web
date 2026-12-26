@@ -1127,7 +1127,7 @@ export default function BrandbookPage() {
                       Acceso anticipado: beta privada
                     </span>
                     <span className="inline-flex h-12 items-center bg-primary px-8 text-xs uppercase tracking-[0.15em] text-primary-foreground">
-                      Unirme a la beta privada →
+                      Prepara tu borrador gratis →
                     </span>
                     <span className="inline-flex h-12 items-center border px-8 text-xs uppercase tracking-[0.15em]">
                       Abrir la calculadora

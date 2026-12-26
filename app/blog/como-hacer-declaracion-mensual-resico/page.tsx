@@ -333,7 +333,7 @@ export default function BlogPage() {
                     variant="checklist"
                     title="Deja de pelear con el portal del SAT"
                     description="En Fiscalio, conectas tus facturas y te decimos exactamente qué números poner en tu declaración mensual para que cuadre todo."
-                    buttonText="Quiero declarar rápido y sin errores"
+                    buttonText="Prepara tu borrador gratis"
                     source="blog_declaracion_mensual"
                     items={[
                       "Conciliación automática de facturas efectivamente cobradas",
