@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 const nextSteps = [
+  "Envía los XML del mes a ezequiel@fiscalio.app a más tardar 24 horas antes de la sesión",
+  "Ten claro qué facturas ya cobraste",
   "Revisa tu correo: recibirás la confirmación con el link de Google Meet (revisa también spam)",
-  "Prepara los ingresos que cobraste este mes",
-  "Ten a la mano tus CFDIs (XML o PDF) o el resumen que usas para declarar",
-  "No necesitas contraseñas ni e.firma",
+  "No me envíes contraseñas ni e.firma: no las necesito",
 ];
 
 export default function DemoResicoGraciasPage() {
@@ -43,8 +43,8 @@ export default function DemoResicoGraciasPage() {
               </h1>
 
               <p className="text-sm lg:text-base text-muted-foreground tracking-wide leading-relaxed max-w-xl mx-auto">
-                Reservaste tu sesión gratuita de 15 minutos. Ahora solo
-                prepárate para que aprovechemos el tiempo juntos.
+                Reservaste tu sesión gratuita de 30 minutos. El siguiente
+                paso es enviarme los XML del mes por correo.
               </p>
             </div>
           </div>
@@ -69,6 +69,16 @@ export default function DemoResicoGraciasPage() {
                   </li>
                 ))}
               </ul>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Uso tus CFDIs solo para preparar tu borrador y los elimino al
+                terminar la sesión.
+              </p>
+              <Link
+                href="mailto:ezequiel@fiscalio.app?subject=XML%20para%20mi%20sesi%C3%B3n"
+                className="inline-block bg-primary text-primary-foreground px-6 py-3 text-xs tracking-[0.15em] uppercase font-medium hover:bg-primary/90 transition-colors"
+              >
+                Enviar mis XML
+              </Link>
             </div>
           </div>
         </section>

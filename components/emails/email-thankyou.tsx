@@ -82,27 +82,6 @@ const sectionLabel = {
   textTransform: "uppercase" as const,
 };
 
-const benefitBox = {
-  padding: "24px",
-  border: "1px solid #e5e5e5",
-  marginBottom: "12px",
-};
-
-const benefitTitle = {
-  fontSize: "16px",
-  fontWeight: "500",
-  color: "#262626",
-  margin: "0 0 8px",
-  fontFamily: "system-ui, -apple-system, sans-serif",
-};
-
-const benefitDesc = {
-  fontSize: "14px",
-  color: "#737373",
-  lineHeight: "20px",
-  margin: "0",
-};
-
 const ctaSection = {
   backgroundColor: "#262626",
   padding: "48px 40px",
@@ -171,7 +150,7 @@ export function EmailTemplate({ email, recordId }: EmailTemplateProps) {
   return (
     <Html>
       <Head />
-      <Preview>Ya estás en la beta privada de Fiscalio</Preview>
+      <Preview>Tu guía práctica RESICO está lista</Preview>
       <Body style={main}>
         <Container style={container}>
           <Section style={logoSection}>
@@ -181,41 +160,16 @@ export function EmailTemplate({ email, recordId }: EmailTemplateProps) {
           <Section>
             <Text style={badge}>Registro Confirmado</Text>
             <Heading style={h1}>
-              Ya tienes un lugar reservado para la beta privada.
+              Tu guía RESICO está lista.
             </Heading>
             <Text style={introText}>
-              Hola, tu registro ha sido exitoso. Hemos reservado tu lugar para
-              la beta privada de Fiscalio. Te avisaremos pronto.
+              Hola, tu registro quedó guardado. Aquí tienes la guía práctica en
+              PDF.
             </Text>
           </Section>
 
-          <Section style={{ marginBottom: "40px" }}>
-            <Text style={sectionLabel}>[01] BENEFICIOS DE ESPERA</Text>
-            <div style={benefitBox}>
-              <Text style={benefitTitle}>Acceso Prioritario</Text>
-              <Text style={benefitDesc}>
-                Serás de los primeros en probar la herramienta y darnos feedback
-                durante la beta privada mientras construimos en público.
-              </Text>
-            </div>
-            <div style={benefitBox}>
-              <Text style={benefitTitle}>Precio Fundador Exclusivo</Text>
-              <Text style={benefitDesc}>
-                Aseguras un precio especial de $419 MXN (pago único) para
-                siempre al momento de la compra.
-              </Text>
-            </div>
-            <div style={benefitBox}>
-              <Text style={benefitTitle}>Contenido RESICO</Text>
-              <Text style={benefitDesc}>
-                Recibirás actualizaciones y guías prácticas enfocadas en
-                optimizar tu situación fiscal en RESICO.
-              </Text>
-            </div>
-          </Section>
-
           <Section style={ctaSection}>
-            <Text style={sectionLabel}>[02] EMPIEZA AQUÍ</Text>
+            <Text style={sectionLabel}>[01] EMPIEZA AQUÍ</Text>
             <Heading style={ctaTitle}>Guía Práctica RESICO</Heading>
             <Text style={ctaText}>
               Preparamos esta guía para ayudarte a evitar errores comunes,

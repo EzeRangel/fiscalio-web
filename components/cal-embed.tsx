@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackEvent, markTrackedOnce } from "@/lib/analytics";
-import { trackBookingOnce } from "@/lib/booking-tracking";
+import {
+  CAL_LINK,
+  CAL_NAMESPACE,
+  prepareCal,
+  setCalContext,
+} from "@/lib/cal-events";
 import { cn } from "@/lib/utils";
 
-import { getCalApi } from "@calcom/embed-react";
 import { Button } from "./ui/button";
 import { Calendar } from "lucide-react";
 
@@ -16,13 +19,6 @@ interface CalEmbedProps {
   className?: string;
 }
 
-let pendingPlacement = "hero";
-let listenersRegistered = false;
-let redirectScheduled = false;
-
-const GRACIAS_PATH = "/demo-resico/gracias";
-const REDIRECT_DELAY_MS = 800;
-
 export default function CalEmbed({
   label,
   placement = "hero",
@@ -30,54 +26,20 @@ export default function CalEmbed({
   className,
 }: CalEmbedProps) {
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "demo-fiscalio" });
-      if (window.Cal) {
-        window.Cal.config = {
-          ...window.Cal.config,
-          forwardQueryParams: true,
-        };
-      }
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-
-      if (listenersRegistered) return;
-      listenersRegistered = true;
-
-      cal("on", {
-        action: "linkReady",
-        callback: () => {
-          if (markTrackedOnce("fiscalio_calendar_view")) return;
-          trackEvent("calendar_view", { placement: pendingPlacement });
-        },
-      });
-
-      cal("on", {
-        action: "bookingSuccessfulV2",
-        callback: (event) => {
-          const uid = event.detail.data.uid;
-          if (uid) trackBookingOnce("embed", uid);
-          if (redirectScheduled) return;
-          redirectScheduled = true;
-          window.setTimeout(() => {
-            if (window.location.pathname === GRACIAS_PATH) return;
-            const query = uid ? `?uid=${encodeURIComponent(uid)}` : "";
-            window.location.assign(`${GRACIAS_PATH}${query}`);
-          }, REDIRECT_DELAY_MS);
-        },
-      });
-    })();
+    setCalContext({ placement: "hero" });
+    prepareCal({ forwardQueryParams: true });
   }, []);
 
   const handleClick = () => {
-    pendingPlacement = placement;
+    setCalContext({ placement });
     onInteract?.();
   };
 
   return (
     <Button
       onClick={handleClick}
-      data-cal-namespace="demo-fiscalio"
-      data-cal-link="ezerangel/demo-fiscalio"
+      data-cal-namespace={CAL_NAMESPACE}
+      data-cal-link={CAL_LINK}
       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
       size="lg"
       className={cn(

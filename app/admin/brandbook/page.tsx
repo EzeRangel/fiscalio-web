@@ -358,10 +358,10 @@ export default function BrandbookPage() {
                   head={["Contexto", "CTA"]}
                   rows={[
                     ["Dentro de una pieza de redes", "Sigue a Fiscalio"],
-                    ["Sitio, captura de correo", "Unirme a la beta privada"],
+                    ["Sitio, captura de correo", "Prepara tu borrador gratis"],
                     [
                       "Oferta de sesión",
-                      "Prepara tu borrador gratis · Sesión gratuita de 15 minutos",
+                      "Prepara tu borrador gratis · Sesión gratuita de 30 minutos",
                     ],
                     ["Herramienta", "Abrir la calculadora"],
                   ]}

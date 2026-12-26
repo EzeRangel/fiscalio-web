@@ -103,7 +103,7 @@ export default async function UpdatePage({ params }: PageProps) {
                 Estamos construyendo Fiscalio en público. Asegura tu lugar en la lista de espera y obtén acceso prioritario y el precio fundador exclusivo.
               </p>
               <div>
-                <Link href={`?dialog=open&source=novedad_${slug}`} scroll={false}>
+                <Link href={`?dialog=open&source=novedad_${slug.replaceAll("-", "_")}`} scroll={false}>
                   <Button className="text-xs tracking-[0.15em] h-11 px-8 rounded-none uppercase">
                     Reservar mi Lugar
                     <ArrowRightIcon className="h-3.5 w-3.5 ml-3" />

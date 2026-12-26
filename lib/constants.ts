@@ -1,8 +1,16 @@
 export const AIRTABLE_ACCESS_TOKEN = process.env.AIRTABLE_ACCESS_TOKEN || "";
 export const AIRTABLE_BASE = process.env.AIRTABLE_BASE || "";
 
-export const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://fiscalio.app";
+function normalizeAppUrl(value: string | undefined): string {
+  const url = value?.trim().replace(/\/+$/, "");
+  if (!url) return "https://fiscalio.app";
+  if (/^https?:\/\//i.test(url)) return url;
+  return /^(localhost|127\.0\.0\.1)(:|$)/.test(url)
+    ? `http://${url}`
+    : `https://${url}`;
+}
+
+export const APP_URL = normalizeAppUrl(process.env.NEXT_PUBLIC_APP_URL);
 
 export const PRODUCTION_URL =
   process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || "";

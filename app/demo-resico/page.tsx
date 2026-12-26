@@ -9,26 +9,26 @@ import { cn } from "@/lib/utils";
 import { Check, Minus } from "lucide-react";
 
 const OFFER =
-  "Prepara tu borrador de declaración mensual RESICO gratis en 15 minutos";
+  "Prepara tu borrador de declaración mensual RESICO gratis en 30 minutos";
 
 const NOISE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 export const metadata: Metadata = {
-  title: "Borrador de declaración RESICO gratis en 15 minutos — Fiscalio",
+  title: "Borrador de declaración RESICO gratis en 30 minutos — Fiscalio",
   description:
-    "Agenda una sesión gratuita de 15 minutos y preparamos el borrador de tu declaración mensual RESICO con tus propios CFDIs. Sin compromiso.",
+    "Agenda una sesión gratuita de 30 minutos y preparamos el borrador de tu declaración mensual RESICO con tus propios CFDIs. Sin compromiso.",
   alternates: { canonical: "/demo-resico" },
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Tu borrador de declaración RESICO, gratis en 15 minutos",
+    title: "Tu borrador de declaración RESICO, gratis en 30 minutos",
     description:
-      "Sesión gratuita de 15 minutos: revisamos tus ingresos, ISR, IVA y retenciones, y preparamos tu borrador RESICO con tus CFDIs.",
+      "Sesión gratuita de 30 minutos: revisamos tus ingresos, ISR, IVA y retenciones, y preparamos tu borrador RESICO con tus CFDIs.",
     type: "website",
     locale: "es_MX",
     images: [
       {
-        url: `${APP_URL}/api/og?title=${encodeURIComponent("Tu borrador RESICO, gratis en 15 min")}&subtitle=${encodeURIComponent("Sesión gratuita para preparar tu declaración mensual con tus propios CFDIs")}&label=${encodeURIComponent("SIN COSTO")}`,
+        url: `${APP_URL}/api/og?title=${encodeURIComponent("Tu borrador RESICO, gratis en 30 min")}&subtitle=${encodeURIComponent("Sesión gratuita para preparar tu declaración mensual con tus propios CFDIs")}&label=${encodeURIComponent("SIN COSTO")}`,
         width: 1200,
         height: 630,
       },
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
 };
 
 const ficha: { label: string; value: string; tone?: "accent" | "muted" }[] = [
-  { label: "Duración", value: "15 minutos" },
+  { label: "Duración", value: "30 minutos" },
   { label: "Formato", value: "Videollamada · Google Meet" },
   { label: "Costo", value: "$0 MXN", tone: "accent" },
   { label: "Te llevas", value: "Tu borrador RESICO del mes" },
-  { label: "Trae", value: "Tus CFDIs del mes" },
+  { label: "Envía antes", value: "Los XML del mes, por correo" },
   { label: "No necesitas", value: "e.firma ni contraseñas", tone: "muted" },
 ];
 
@@ -75,26 +75,25 @@ const timeline = [
     desc: "Qué te preocupa del mes, qué ingresos cobraste y con qué información cuentas.",
   },
   {
-    time: "05:00 — 11:00",
+    time: "05:00 — 22:00",
     title: "Corremos tu borrador",
     desc: "Con tus CFDIs calculamos ISR, IVA y retenciones en Fiscalio y te mostramos de dónde sale cada número.",
   },
   {
-    time: "11:00 — 15:00",
-    title: "Te llevas tu resultado",
+    time: "22:00 — 30:00",
+    title: "Resultado y siguiente paso",
     desc: "Revisas el borrador, resolvemos tus dudas y decides con calma si quieres continuar.",
   },
 ];
 
 const bring = [
-  "Los ingresos que cobraste este mes",
-  "Tus CFDIs (XML) y el resumen con el que declaras",
+  "Qué facturas ya cobraste este mes",
+  "Los XML del mes, enviados a ezequiel@fiscalio.app a más tardar 24 horas antes",
   "Cinco minutos para entrar a la videollamada",
 ];
 
 const leave = [
   "e.firma ni contraseñas del SAT",
-  "Subir tus datos a ninguna nube",
   "Tener tus números perfectos desde el inicio",
 ];
 
@@ -224,22 +223,22 @@ export default function DemoResicoPage() {
               <div className="min-w-0 space-y-8 lg:col-span-7">
                 <Reveal>
                   <span className="inline-flex items-center gap-2 border border-accent-amber-muted text-accent-rust text-[10px] tracking-[0.25em] font-mono px-3 py-1 uppercase">
-                    Sesión gratuita · 15 minutos
+                    Sesión gratuita · 30 minutos
                   </span>
                 </Reveal>
 
                 <Reveal delay={0.05}>
                   <h1 className="font-display font-bold tracking-tight leading-[1.03] text-4xl sm:text-5xl xl:text-6xl">
-                    {OFFER.replace(" gratis en 15 minutos", "")}{" "}
+                    {OFFER.replace(" gratis en 30 minutos", "")}{" "}
                     <span className="bg-accent-amber-muted/50 px-1 text-accent-rust [box-decoration-break:clone]">
-                      gratis en 15 minutos
+                      gratis en 30 minutos
                     </span>
                   </h1>
                 </Reveal>
 
                 <Reveal delay={0.1}>
                   <p className="text-sm lg:text-base text-muted-foreground leading-relaxed tracking-wide max-w-xl">
-                    En una videollamada de 15 minutos revisamos tu situación y
+                    En una videollamada de 30 minutos revisamos tu situación y
                     preparamos el borrador de tu declaración mensual con tus
                     propios CFDIs. Ves el resultado real; ISR, IVA, retenciones y decides. Sin compromiso.
                   </p>
@@ -323,7 +322,7 @@ export default function DemoResicoPage() {
               </div>
               <div className="space-y-4 lg:col-span-8">
                 <h2 className="font-display font-semibold tracking-tight text-2xl lg:text-3xl">
-                  Qué pasa en los 15 minutos
+                  Qué pasa en los 30 minutos
                 </h2>
                 <p className="text-sm text-background/70 leading-relaxed max-w-2xl">
                   Sin presentaciones largas ni compromiso. Entramos directo a tus
@@ -367,7 +366,7 @@ export default function DemoResicoPage() {
             <div className="mt-12 flex justify-center lg:mt-16">
               <DemoCta
                 url={CAL_COM_DEMO_URL}
-                label="Agendar mis 15 minutos"
+                label="Agendar mis 30 minutos"
                 placement="process"
                 className="bg-background text-foreground hover:bg-background/90"
               />
@@ -387,7 +386,7 @@ export default function DemoResicoPage() {
             <div className="grid grid-cols-1 divide-y divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0">
               <div className="py-10 lg:py-14 lg:pr-12">
                 <h3 className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
-                  Trae esto
+                  Ten listo esto
                 </h3>
                 <ul className="mt-6 space-y-4">
                   {bring.map((item) => (
@@ -401,6 +400,10 @@ export default function DemoResicoPage() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                  Uso tus CFDIs solo para preparar tu borrador y los elimino al
+                  terminar la sesión.
+                </p>
               </div>
 
               <div className="py-10 lg:py-14 lg:pl-12">
@@ -466,7 +469,7 @@ export default function DemoResicoPage() {
                     [05] Reserva
                   </span>
                   <h2 className="font-display font-semibold tracking-tight text-2xl lg:text-3xl">
-                    Reserva tus 15 minutos
+                    Reserva tus 30 minutos
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground max-w-md">
                     Las llamadas son limitadas por semana. Si hay espacio

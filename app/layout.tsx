@@ -7,6 +7,7 @@ import { PUBLIC_GA_ID, PUBLIC_META_PIXEL_ID } from "@/lib/constants";
 import "./globals.css";
 import Link from "next/link";
 import { FooterGate } from "@/components/footer-gate";
+import { CampaignMemory } from "@/components/campaign-memory";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fiscalio.app"),
@@ -58,6 +59,7 @@ fbq('track', 'PageView');`,
       <body
         className="antialiased"
       >
+        <CampaignMemory />
         {children}
         <Toaster />
         <FooterGate />

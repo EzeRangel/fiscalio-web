@@ -110,7 +110,7 @@ const PRESETS: Preset[] = [
     data: {
       label: "[A] INCERTIDUMBRE",
       title: "¿Tu borrador RESICO\ncuadra con lo que\ncobraste?",
-      body: "Prepara el borrador de tu declaración mensual RESICO con tus CFDIs. Videollamada de 15 minutos, sin costo.",
+      body: "Prepara el borrador de tu declaración mensual RESICO con tus CFDIs. Videollamada de 30 minutos, sin costo.",
       badge: "SIN COSTO",
       cta: "Preparar mi borrador gratis",
       footer: "fiscalio.app/demo-resico",
@@ -125,8 +125,8 @@ const PRESETS: Preset[] = [
     data: {
       label: "[C] ERROR COMÚN",
       title: "El error #1\nal declarar\nRESICO",
-      body: "El ISR se calcula sobre lo cobrado, no sobre lo facturado. Revisa tu caso y prepara tu borrador en 15 minutos.",
-      badge: "GRATIS · 15 MIN",
+      body: "El ISR se calcula sobre lo cobrado, no sobre lo facturado. Revisa tu caso y prepara tu borrador en 30 minutos.",
+      badge: "GRATIS · 30 MIN",
       cta: "Preparar mi borrador gratis",
       footer: "fiscalio.app/demo-resico",
       variant: "rust",
@@ -139,7 +139,7 @@ const PRESETS: Preset[] = [
     ratio: "4x5",
     data: {
       label: "[OFERTA] BORRADOR RESICO",
-      title: "Tu borrador de\ndeclaración mensual\nRESICO, en 15 min",
+      title: "Tu borrador de\ndeclaración mensual\nRESICO, en 30 min",
       body: "Revisamos ingresos, ISR, IVA y retenciones con tus CFDIs. Ves el resultado real y decides.",
       badge: "SIN COSTO",
       cta: "Preparar mi borrador gratis",
@@ -229,7 +229,7 @@ const PRESETS: Preset[] = [
     ratio: "9x16",
     data: {
       label: "[CIERRE]",
-      title: "Prepara tu borrador\nRESICO gratis\nen 15 minutos",
+      title: "Prepara tu borrador\nRESICO gratis\nen 30 minutos",
       body: "No necesitas e.firma ni contraseñas.",
       badge: "SIN COSTO",
       cta: "Reservar",

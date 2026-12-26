@@ -42,14 +42,39 @@ export default function PrivacidadPage() {
                 </h2>
                 <p>
                   Para llevar a cabo las finalidades descritas en el presente
-                  aviso de privacidad, utilizaremos únicamente el siguiente dato
-                  personal de identificación y contacto:
+                  aviso de privacidad, utilizaremos los siguientes datos
+                  personales, según los servicios que solicite:
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
-                  <li>Correo electrónico.</li>
+                  <li>
+                    Al registrarse: correo electrónico y la página o campaña
+                    desde la que llegó.
+                  </li>
+                  <li>
+                    Al reservar una sesión gratuita: nombre, correo electrónico,
+                    fecha y horario elegidos, zona horaria y las respuestas al
+                    formulario de reserva, como su régimen fiscal y el mes que
+                    quiere preparar.
+                  </li>
+                  <li>
+                    Al preparar la sesión: los CFDIs (archivos XML) que usted
+                    decida enviarnos por correo electrónico.
+                  </li>
+                  <li>
+                    Después de la sesión: el registro de su asistencia y, en su
+                    caso, de su compra.
+                  </li>
                 </ul>
                 <p>
-                  (Nota: Fiscalio no recaba datos personales sensibles).
+                  Los CFDIs contienen información fiscal y patrimonial, como RFC,
+                  nombre o razón social, conceptos, montos e impuestos. También
+                  incluyen datos de sus clientes y proveedores, que utilizaremos
+                  únicamente para preparar el borrador que usted solicita.
+                </p>
+                <p>
+                  No le pediremos su e.firma ni sus contraseñas del SAT; le
+                  pedimos no enviarlas. Fiscalio no solicita datos personales
+                  sensibles.
                 </p>
               </section>
 
@@ -75,6 +100,14 @@ export default function PrivacidadPage() {
                     Enviar notificaciones operativas, administrativas o de
                     soporte técnico relacionadas con su servicio.
                   </li>
+                  <li>
+                    Agendar, confirmar, reprogramar y realizar la sesión gratuita
+                    que reserve.
+                  </li>
+                  <li>
+                    Preparar el borrador de su declaración mensual con los CFDIs
+                    que nos envíe y entregárselo.
+                  </li>
                 </ul>
                 <p>
                   De manera adicional, utilizaremos su información personal para
@@ -92,6 +125,10 @@ export default function PrivacidadPage() {
                     Prospección comercial y análisis de preferencias de consumo.
                   </li>
                 </ul>
+                <p>
+                  Los CFDIs y su contenido no se utilizan para ninguna finalidad
+                  secundaria.
+                </p>
                 <p>
                   En caso de que no desee que sus datos personales sean tratados
                   para estas finalidades secundarias, desde este momento usted
@@ -126,6 +163,55 @@ export default function PrivacidadPage() {
                   publicitarias como Meta Platforms, Inc.), quienes actúan bajo
                   nuestras instrucciones y medidas de seguridad para cumplir con
                   las finalidades antes descritas.
+                </p>
+                <p>Para la sesión gratuita intervienen, en particular:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Cal.com: reserva y administración del horario.</li>
+                  <li>Google Meet: videollamada.</li>
+                  <li>
+                    Zoho Mail: recepción de los CFDIs y entrega del borrador por
+                    correo electrónico.
+                  </li>
+                </ul>
+                <p>
+                  Los CFDIs no se comparten con Meta ni con otras redes
+                  publicitarias.
+                </p>
+              </section>
+
+              <section className="space-y-4">
+                <h2 className="text-lg font-display font-medium text-foreground">
+                  ¿Cómo tratamos sus CFDIs y cuánto tiempo los conservamos?
+                </h2>
+                <p>
+                  Procesamos sus CFDIs en una instalación temporal de Fiscalio en
+                  la computadora del responsable. No grabamos la sesión.
+                </p>
+                <p>
+                  Al terminar la sesión eliminamos los archivos recibidos, la
+                  instalación temporal, las copias del borrador y los correos que
+                  los contienen, incluida la papelera del buzón. Hacemos lo mismo
+                  si usted cancela o no asiste y no reagenda.
+                </p>
+                <p>
+                  Nuestro proveedor de correo, Zoho Mail, puede conservar los
+                  mensajes eliminados hasta 30 días más en sus servidores y,
+                  después, hasta 3 meses en sus respaldos, conforme a su{" "}
+                  <a
+                    href="https://www.zoho.com/mail/help/data-deletion-policy.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline underline-offset-2"
+                  >
+                    política de eliminación
+                  </a>
+                  . Durante ese plazo no los utilizaremos.
+                </p>
+                <p>
+                  Después de la sesión conservamos únicamente su correo
+                  electrónico, los datos de la reserva y el registro de
+                  asistencia y compra, sin RFC, montos ni datos de sus facturas.
+                  Puede solicitar su eliminación mediante los derechos ARCO.
                 </p>
               </section>
 
@@ -209,8 +295,7 @@ export default function PrivacidadPage() {
                   dirección IP, tipo de navegador, páginas visitadas y acciones
                   realizadas dentro del sitio. Usted puede deshabilitar el uso de
                   estas tecnologías en cualquier momento a través de la
-                  configuración de privacidad de su navegador de internet o
-                  mediante nuestro panel de configuración de cookies.
+                  configuración de privacidad de su navegador de internet.
                 </p>
               </section>
 
