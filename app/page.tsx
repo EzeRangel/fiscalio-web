@@ -189,7 +189,7 @@ export default function LandingPage() {
       {/* Context Section */}
       <section className="bg-foreground text-background">
         <div className="container mx-auto px-6 lg:px-12 py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <span className="text-[10px] tracking-[0.3em] text-background/50">
                 [00] CONTEXTO
