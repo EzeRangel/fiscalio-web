@@ -71,3 +71,32 @@ function buildDraft() {
 }
 
 export const DEMO_DRAFT = buildDraft();
+
+export const DEMO_ACCOUNT = { code: "5000", name: "Gastos" };
+
+export const DEMO_LEDGER = [
+  {
+    folio: "COMP-014",
+    date: "08/12/26",
+    partner: "Proveedor C",
+    flagged: true,
+  },
+  {
+    folio: "PAPEL-001",
+    date: "10/12/26",
+    partner: "Proveedor A",
+    flagged: false,
+  },
+  {
+    folio: "INTER-007",
+    date: "15/12/26",
+    partner: "Proveedor B",
+    flagged: false,
+  },
+  {
+    folio: "RENTA-012",
+    date: "18/12/26",
+    partner: "Proveedor D",
+    flagged: false,
+  },
+];

@@ -5,9 +5,6 @@ import {
   Code2,
   Camera,
   Store,
-  UploadIcon,
-  CombineIcon,
-  FileTextIcon,
 } from "lucide-react";
 
 import { Faqs } from "@/components/faqs";
@@ -16,7 +13,10 @@ import { WaitlistDialog } from "@/components/waitlist-dialog";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
+import { ClassificationScene } from "@/components/product/classification-scene";
 import { DraftScene } from "@/components/product/draft-scene";
+import { SupplierScene } from "@/components/product/supplier-scene";
+import { UploadScene } from "@/components/product/upload-scene";
 import ArtBackground from "../public/on_the_bure_near_aylsham_norfolk_1951.16.174.jpg";
 import type { Metadata } from "next";
 
@@ -44,21 +44,21 @@ const steps = [
     title: "Cargas los XML",
     description:
       "Arrastras los CFDI del mes, emitidos y recibidos. Fiscalio lee RFC, conceptos, importes, impuestos y retenciones.",
-    icon: UploadIcon,
+    scene: UploadScene,
   },
   {
     num: "02",
     title: "Revisas la clasificación sugerida",
     description:
       "Cuando reconoce una factura, sugiere una cuenta contable. Tú la confirmas o eliges otra.",
-    icon: CombineIcon,
+    scene: ClassificationScene,
   },
   {
     num: "03",
     title: "Obtienes el borrador",
     description:
       "ISR, IVA y retenciones del mes, con la lista de facturas que forman cada total. Lo revisas antes de presentar tu declaración.",
-    icon: FileTextIcon,
+    scene: null,
   },
 ];
 
@@ -99,15 +99,22 @@ export default function LandingPage() {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16">
             <Logo />
-            <div className="hidden md:flex items-center gap-12 text-xs tracking-wider text-muted-foreground">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-10 text-xs tracking-wider text-muted-foreground">
               <a href="#proceso" className="hover:text-foreground">
-                [01] PROCESO
+                <span className="hidden xl:inline">[01] </span>
+                PROCESO
+              </a>
+              <a href="#proveedores" className="hover:text-foreground">
+                <span className="hidden xl:inline">[02] </span>
+                PROVEEDORES
               </a>
               <a href="#datos" className="hover:text-foreground">
-                [02] TUS DATOS
+                <span className="hidden xl:inline">[03] </span>
+                TUS DATOS
               </a>
               <a href="#comparacion" className="hover:text-foreground">
-                [03] COMPARAR
+                <span className="hidden xl:inline">[04] </span>
+                COMPARAR
               </a>
               <Link
                 href="/calculadora-resico"
@@ -243,24 +250,58 @@ export default function LandingPage() {
                     {step.num}
                   </span>
                 </div>
-                <div className="lg:col-span-3">
-                  <div className="p-3 border border-border w-fit">
-                    <step.icon className="h-5 w-5" />
-                  </div>
-                </div>
-                <div className="lg:col-span-4">
+                <div
+                  className={
+                    step.scene
+                      ? "lg:col-span-4 space-y-4"
+                      : "lg:col-span-11 space-y-4"
+                  }
+                >
                   <h3 className="text-lg tracking-tight font-display font-medium">
                     {step.title}
                   </h3>
-                </div>
-                <div className="lg:col-span-4">
-                  <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
+                  <p className="text-sm text-muted-foreground leading-relaxed tracking-wide max-w-xl">
                     {step.description}
                   </p>
                 </div>
+                {step.scene && (
+                  <div className="min-w-0 lg:col-span-6 lg:col-start-7">
+                    <step.scene />
+                  </div>
+                )}
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Suppliers Section */}
+      <section id="proveedores" className="border-b border-border">
+        <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <span className="block text-[10px] tracking-[0.3em] text-muted-foreground">
+                [02] PROVEEDORES
+              </span>
+              <h2 className="text-2xl lg:text-3xl font-medium tracking-tight font-display">
+                Revisa a tus proveedores antes de declarar
+              </h2>
+              <div className="space-y-4 text-sm text-muted-foreground leading-relaxed tracking-wide max-w-xl">
+                <p>
+                  El SAT publica una lista de contribuyentes que facturan
+                  operaciones inexistentes. Fiscalio la descarga y la compara
+                  con los RFC de tus facturas.
+                </p>
+                <p>
+                  Si un proveedor aparece, su factura queda señalada en el
+                  borrador. Fiscalio no la excluye por ti: tú decides qué hacer.
+                </p>
+              </div>
+            </div>
+            <div className="min-w-0 lg:col-span-7">
+              <SupplierScene />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -270,7 +311,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4">
               <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                [02] TUS DATOS
+                [03] TUS DATOS
               </span>
             </div>
             <div className="lg:col-span-8 space-y-10">
@@ -310,7 +351,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-4">
                 <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                  [03] COMPARACIÓN
+                  [04] COMPARACIÓN
                 </span>
               </div>
               <div className="lg:col-span-8">
@@ -439,7 +480,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-4">
                 <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                  [04] FAQ
+                  [05] FAQ
                 </span>
               </div>
               <div className="lg:col-span-8">

@@ -44,6 +44,7 @@ export function useScene<T extends HTMLElement>(
   return {
     ref,
     animated: step !== null,
+    step: step ?? steps,
     isShown: (index: number) => step === null || step > index,
   };
 }
