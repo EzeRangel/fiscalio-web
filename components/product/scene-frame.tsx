@@ -17,7 +17,7 @@ export function SceneFrame({
   return (
     <figure
       ref={ref}
-      className={cn("border border-border bg-background text-left", className)}
+      className={cn("border border-border bg-card text-left", className)}
     >
       <div aria-hidden="true">{children}</div>
       <figcaption className="sr-only">{summary}</figcaption>

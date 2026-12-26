@@ -47,11 +47,11 @@ export function ClassificationScene() {
           className={cn(
             "flex items-end justify-between gap-4 border p-5 transition-[opacity,transform,border-color] duration-300 ease-out",
             suggested ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
-            confirmed ? "border-foreground" : "border-border",
+            confirmed ? "border-accent-amber" : "border-border",
           )}
         >
           <div>
-            <p className="text-[10px] uppercase tracking-[0.15em] text-accent-rust">
+            <p className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
               Recomendada
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
@@ -63,7 +63,7 @@ export function ClassificationScene() {
           </div>
           <span
             className={cn(
-              "flex items-center gap-2 text-xs transition-opacity duration-300 ease-out",
+              "flex items-center gap-2 bg-accent-amber px-3 py-2 text-xs text-foreground transition-opacity duration-300 ease-out",
               confirmed ? "opacity-100" : "opacity-0",
             )}
           >

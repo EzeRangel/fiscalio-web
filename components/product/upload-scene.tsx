@@ -2,6 +2,7 @@
 
 import { CheckCircle, FileText, Loader2 } from "lucide-react";
 import { DEMO_INVOICES } from "@/lib/product-demo";
+import { cn } from "@/lib/utils";
 import { SceneFrame } from "./scene-frame";
 import { useScene } from "./use-scene";
 
@@ -43,7 +44,14 @@ export function UploadScene() {
 
           return (
             <div key={invoice.folio} className="flex items-center gap-3 py-4">
-              <span className="grid size-10 shrink-0 place-content-center border border-border bg-muted">
+              <span
+                className={cn(
+                  "grid size-10 shrink-0 place-content-center border transition-colors duration-300 ease-out",
+                  status === DONE
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-muted",
+                )}
+              >
                 <Icon
                   className={
                     status === DONE

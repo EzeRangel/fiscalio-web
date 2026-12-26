@@ -16,6 +16,7 @@ import { Logo } from "@/components/logo";
 import { ClassificationScene } from "@/components/product/classification-scene";
 import { DraftScene } from "@/components/product/draft-scene";
 import { SupplierScene } from "@/components/product/supplier-scene";
+import { SceneStage } from "@/components/product/scene-stage";
 import { UploadScene } from "@/components/product/upload-scene";
 import ArtBackground from "../public/on_the_bure_near_aylsham_norfolk_1951.16.174.jpg";
 import type { Metadata } from "next";
@@ -45,6 +46,8 @@ const steps = [
     description:
       "Arrastras los CFDI del mes, emitidos y recibidos. Fiscalio lee RFC, conceptos, importes, impuestos y retenciones.",
     scene: UploadScene,
+    stage: "px-4 pt-6 pb-24 sm:px-10 sm:pt-10 sm:pb-32",
+    art: "object-bottom",
   },
   {
     num: "02",
@@ -52,6 +55,8 @@ const steps = [
     description:
       "Cuando reconoce una factura, sugiere una cuenta contable. Tú la confirmas o eliges otra.",
     scene: ClassificationScene,
+    stage: "px-4 pt-24 pb-6 sm:px-10 sm:pt-36 sm:pb-10",
+    art: "object-center",
   },
   {
     num: "03",
@@ -266,7 +271,12 @@ export default function LandingPage() {
                 </div>
                 {step.scene && (
                   <div className="min-w-0 lg:col-span-6 lg:col-start-7">
-                    <step.scene />
+                    <SceneStage
+                      className={step.stage}
+                      imageClassName={step.art}
+                    >
+                      <step.scene />
+                    </SceneStage>
                   </div>
                 )}
               </div>
@@ -299,7 +309,12 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="min-w-0 lg:col-span-7">
-              <SupplierScene />
+              <SceneStage
+                className="px-4 py-10 sm:px-10 sm:py-24 lg:px-6 xl:px-10"
+                imageClassName="object-right"
+              >
+                <SupplierScene />
+              </SceneStage>
             </div>
           </div>
         </div>
