@@ -260,7 +260,7 @@ export const VOICE_REWRITES: [string, string, string][] = [
   ],
   [
     "Proteger mi dinero",
-    "Unirme a la beta privada",
+    "Prepara tu borrador gratis",
     "El botón dice lo que pasa al tocarlo",
   ],
   [
@@ -474,8 +474,8 @@ export const BRAND_CHANGES: [string, string][] = [
     "Hecho: filete de 1 px, esquinas rectas, sin sombra ni degradado",
   ],
   [
-    "ContextualPainCTA del blog PUE/PPD conserva «Cuidado con pagar impuestos de más».",
-    "Pendiente de reescribir",
+    "ContextualPainCTA del blog PUE/PPD conservaba «Cuidado con pagar impuestos de más».",
+    "Hecho: «Facturado no es cobrado»",
   ],
   [
     "v1.1 · Presupuesto por placa: portada ≤ 8 palabras, interiores ≤ 25, máximo tres niveles de texto.",

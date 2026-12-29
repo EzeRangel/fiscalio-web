@@ -265,9 +265,9 @@ export default function DesignPreviewPage() {
               <Suspense>
                 <ContextualPainCTA
                   variant="warning"
-                  title="⚠️ Cuidado con pagar impuestos de más"
+                  title="Facturado no es cobrado"
                   description="Si emites facturas PPD y omites el complemento, el SAT asumirá que cobraste. Fiscalio audita tu flujo de efectivo en tiempo real para evitar que regales dinero."
-                  buttonText="Proteger mi dinero"
+                  buttonText="Prepara tu borrador gratis"
                   source="preview_warning"
                   items={[
                     "Riesgo de pagar ISR sobre facturas que no te han transferido",

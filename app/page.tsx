@@ -1,19 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
-  Check,
-  X,
   ArrowRight,
   Code2,
   Camera,
   Store,
-  UploadIcon,
-  BrainCogIcon,
-  CombineIcon,
-  FileCode2Icon,
-  ServerOffIcon,
-  ActivityIcon,
 } from "lucide-react";
 
 import { Faqs } from "@/components/faqs";
@@ -22,15 +13,84 @@ import { WaitlistDialog } from "@/components/waitlist-dialog";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
-import Snapshot from "../public/snapshot.png";
+import { ClassificationScene } from "@/components/product/classification-scene";
+import { DraftScene } from "@/components/product/draft-scene";
+import { SupplierScene } from "@/components/product/supplier-scene";
+import { SceneStage } from "@/components/product/scene-stage";
+import { UploadScene } from "@/components/product/upload-scene";
 import ArtBackground from "../public/on_the_bure_near_aylsham_norfolk_1951.16.174.jpg";
 import type { Metadata } from "next";
 
+const TITLE = "Tu borrador RESICO del mes, con tus CFDIs | Fiscalio";
+const DESCRIPTION =
+  "En una sesión gratuita de 30 minutos armamos el borrador de tu declaración mensual RESICO con tus CFDIs. Sin e.firma, sin contraseñas y sin obligación de comprar.";
+
 export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/",
   },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    type: "website",
+    locale: "es_MX",
+  },
 };
+
+const steps = [
+  {
+    num: "01",
+    title: "Cargas los XML",
+    description:
+      "Arrastras los CFDI del mes, emitidos y recibidos. Fiscalio lee RFC, conceptos, importes, impuestos y retenciones.",
+    scene: UploadScene,
+    stage: "px-4 pt-6 pb-24 sm:px-10 sm:pt-10 sm:pb-32",
+    art: "object-bottom",
+  },
+  {
+    num: "02",
+    title: "Revisas la clasificación sugerida",
+    description:
+      "Cuando reconoce una factura, sugiere una cuenta contable. Tú la confirmas o eliges otra.",
+    scene: ClassificationScene,
+    stage: "px-4 pt-24 pb-6 sm:px-10 sm:pt-36 sm:pb-10",
+    art: "object-center",
+  },
+  {
+    num: "03",
+    title: "Obtienes el borrador",
+    description:
+      "ISR, IVA y retenciones del mes, con la lista de facturas que forman cada total. Lo revisas antes de presentar tu declaración.",
+    scene: null,
+  },
+];
+
+const comparison = [
+  {
+    label: "Forma de pago",
+    cloud: "Suscripción",
+    local: "Sin mensualidad",
+    highlight: true,
+  },
+  {
+    label: "Precio",
+    cloud: "Cada mes o cada año",
+    local: "$486 IVA incluido, una sola vez",
+    highlight: true,
+  },
+  {
+    label: "Ubicación de datos",
+    cloud: "Servidores externos",
+    local: "Tu computadora",
+  },
+  {
+    label: "Uso sin internet",
+    cloud: "Depende del servicio",
+    local: "Sí, salvo para actualizar",
+  },
+];
 
 export default function LandingPage() {
   return (
@@ -44,29 +104,36 @@ export default function LandingPage() {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16">
             <Logo />
-            <div className="hidden md:flex items-center gap-12 text-xs tracking-wider text-muted-foreground">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-10 text-xs tracking-wider text-muted-foreground">
               <a href="#proceso" className="hover:text-foreground">
-                [01] PROCESO
+                <span className="hidden xl:inline">[01] </span>
+                PROCESO
               </a>
-              <a href="#ventajas" className="hover:text-foreground">
-                [02] VENTAJAS
+              <a href="#proveedores" className="hover:text-foreground">
+                <span className="hidden xl:inline">[02] </span>
+                PROVEEDORES
+              </a>
+              <a href="#datos" className="hover:text-foreground">
+                <span className="hidden xl:inline">[03] </span>
+                TUS DATOS
               </a>
               <a href="#comparacion" className="hover:text-foreground">
-                [03] COMPARAR
+                <span className="hidden xl:inline">[04] </span>
+                COMPARAR
               </a>
               <Link
                 href="/calculadora-resico"
                 className="hover:text-foreground"
               >
-                [04] CALCULAR
+                CALCULAR
               </Link>
               <Link href="/blog" className="hover:text-foreground">
-                [05] BLOG
+                BLOG
               </Link>
             </div>
             <Link href="?dialog=open&source=nav">
               <Button size="sm" className="text-xs tracking-wider h-8">
-                RESERVAR
+                AGENDAR
               </Button>
             </Link>
           </div>
@@ -87,18 +154,16 @@ export default function LandingPage() {
                   ACCESO ANTICIPADO: BETA PRIVADA
                 </Badge>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium tracking-tight leading-[1.1]">
-                  Organiza tus facturas
+                  Tu borrador RESICO del mes,
                   <br />
-                  <span className="text-muted-foreground">
-                    sin pagar mensualidades
-                  </span>
+                  <span className="text-muted-foreground">con tus CFDIs</span>
                 </h1>
               </div>
 
               <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto tracking-wide">
-                Clasifica tus CFDI automáticamente y mantén tu información
-                fiscal en RESICO ordenada, sin hojas de cálculo, sin copiar
-                números a mano y sin subir tus datos a la nube.
+                En una sesión gratuita de 30 minutos armamos el borrador de tu
+                declaración mensual. Sin e.firma, sin contraseñas y sin
+                obligación de comprar.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -107,17 +172,10 @@ export default function LandingPage() {
                     size="lg"
                     className="text-xs tracking-[0.15em] h-12 px-8 rounded-none uppercase"
                   >
-                    Unirme a la beta privada
+                    Prepara tu borrador gratis
                     <ArrowRight className="h-3.5 w-3.5 ml-3" />
                   </Button>
                 </Link>
-                {/* <Button
-                  variant="outline"
-                  size="lg"
-                  className="text-xs tracking-[0.15em] h-12 px-8 rounded-none bg-transparent"
-                >
-                  VER DEMO
-                </Button> */}
               </div>
               <p className="text-xs text-muted-foreground tracking-wide">
                 Compatible con Windows y Mac con procesador Intel.
@@ -125,65 +183,41 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="relative mb-20">
+          <div className="relative mb-20 lg:mx-auto lg:max-w-[1181px]">
             <Image
               src={ArtBackground}
-              width={1181}
-              height={900}
-              className="mx-auto"
+              fill
+              sizes="(min-width: 1181px) 1181px, 100vw"
+              className="object-cover"
               alt="On the Bure, near Aylsham, Norfolk - Attributed to James Bulwer"
             />
-            <div className="absolute top-1/2 left-1/2 max-w-2xl w-full md:max-w-5xl transform -translate-x-1/2 -translate-y-1/2">
-              <div className="overflow-hidden border border-border">
-                <Image
-                  src={Snapshot}
-                  width={1470}
-                  height={800}
-                  alt="Factura Inteligente - Vista de la aplicación mostrando listado de facturas organizadas por mes"
-                  className="w-full h-auto"
-                />
-              </div>
+            <div className="relative px-4 py-10 sm:px-10 sm:py-20 lg:px-24 lg:py-40">
+              <DraftScene />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pain Section */}
+      {/* Context Section */}
       <section className="bg-foreground text-background">
-        <div className="container mx-auto px-6 lg:px-12 py-24 lg:py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-            <div className="lg:col-span-4">
+        <div className="container mx-auto px-6 lg:px-12 py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5">
               <span className="text-[10px] tracking-[0.3em] text-background/50">
                 [00] CONTEXTO
               </span>
               <h2 className="font-display text-2xl lg:text-3xl font-medium tracking-tight mt-6 leading-tight">
-                No lo has resuelto porque no podías hacerlo solo
+                Preparar la declaración empieza por ordenar los XML
               </h2>
             </div>
-            <div className="lg:col-span-8 space-y-8">
+            <div className="lg:col-span-7 space-y-6 lg:pt-10">
               <p className="text-sm text-background/70 leading-relaxed tracking-wide">
-                Has intentado organizarte. Creaste carpetas. Descargaste XMLs.
-                Prometiste{" "}
-                <span className="mx-2 px-2 py-0.5 bg-background/10 text-background">
-                  "este mes sí lo organizo."
-                </span>{" "}
-                Pero llega la declaración y ahí estás: abriendo 47 PDFs a las
-                11pm, copiando números a mano.
+                Cada mes hay que juntar facturas, separar las cobradas y sumar
+                ISR, IVA y retenciones. En una hoja de cálculo, cada paso es
+                manual.
               </p>
-              <h3 className="text-sm leading-relaxed tracking-wide">
-                <strong className="px-2 py-0.5 bg-background/10 text-background font-normal">
-                  El problema no es el esfuerzo. Es la falta de un sistema.
-                </strong>{" "}
-              </h3>
-              <p className="text-sm text-background/70 leading-relaxed tracking-wide">
-                Necesitas un sistema externo que clasifique por ti. Algo que vea
-                "Gasolina" y sepa automáticamente que es un gasto con IVA
-                acreditable. Sin ese sistema, seguirás haciendo lo mismo:
-                posponer hasta que ya no puedas.
-              </p>
-              <Separator className="bg-background/20" />
-              <p className="text-lg font-normal tracking-tight text-background">
-                Y todavía no sabes si ese gasto de marzo te baja el IVA o no.
+              <p className="text-lg tracking-tight text-background">
+                Fiscalio parte de tus CFDIs y arma el borrador.
               </p>
             </div>
           </div>
@@ -203,36 +237,14 @@ export default function LandingPage() {
               </div>
               <div className="lg:col-span-8">
                 <h2 className="font-display font-medium text-2xl lg:text-3xl tracking-tight">
-                  El Motor de Clasificación Automática
+                  De tus XML al borrador del mes
                 </h2>
               </div>
             </div>
           </div>
 
           {/* Steps */}
-          {[
-            {
-              num: "01",
-              title: "Arrastras tus facturas",
-              description:
-                "El motor lee RFC, conceptos, montos. Todo parseado en segundos.",
-              icon: UploadIcon,
-            },
-            {
-              num: "02",
-              title: "Clasificador predictivo",
-              description:
-                "Compara contra patrones de cuentas de ingresos o egresos. 'Internet' → Gastos operativos. Sugiere la cuenta contable correcta.",
-              icon: CombineIcon,
-            },
-            {
-              num: "03",
-              title: "Memoria Adaptativa",
-              description:
-                "Con el uso continuo, el sistema reducirá drásticamente las correcciones manuales.",
-              icon: BrainCogIcon,
-            },
-          ].map((step) => (
+          {steps.map((step) => (
             <div
               key={step.num}
               className="py-12 lg:py-16 border-b border-border last:border-b-0"
@@ -243,95 +255,105 @@ export default function LandingPage() {
                     {step.num}
                   </span>
                 </div>
-                <div className="lg:col-span-3">
-                  <div className="p-3 border border-border w-fit">
-                    <step.icon className="h-5 w-5" />
-                  </div>
-                </div>
-                <div className="lg:col-span-4">
+                <div
+                  className={
+                    step.scene
+                      ? "lg:col-span-4 space-y-4"
+                      : "lg:col-span-11 space-y-4"
+                  }
+                >
                   <h3 className="text-lg tracking-tight font-display font-medium">
                     {step.title}
                   </h3>
-                </div>
-                <div className="lg:col-span-4">
-                  <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
+                  <p className="text-sm text-muted-foreground leading-relaxed tracking-wide max-w-xl">
                     {step.description}
                   </p>
                 </div>
+                {step.scene && (
+                  <div className="min-w-0 lg:col-span-6 lg:col-start-7">
+                    <SceneStage
+                      className={step.stage}
+                      imageClassName={step.art}
+                    >
+                      <step.scene />
+                    </SceneStage>
+                  </div>
+                )}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section id="ventajas" className="border-b border-border">
-        <div className="container mx-auto px-6 lg:px-12">
-          {/* Section Header */}
-          <div className="py-16 lg:py-20 border-b border-border">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-4">
-                <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                  [02] VENTAJAS
-                </span>
-              </div>
-              <div className="lg:col-span-8">
-                <h2 className="text-2xl lg:text-3xl font-medium tracking-tight font-display">
-                  Por qué funciona en {new Date().getFullYear()}
-                </h2>
+      {/* Suppliers Section */}
+      <section id="proveedores" className="border-b border-border">
+        <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <span className="block text-[10px] tracking-[0.3em] text-muted-foreground">
+                [02] PROVEEDORES
+              </span>
+              <h2 className="text-2xl lg:text-3xl font-medium tracking-tight font-display">
+                Revisa a tus proveedores antes de declarar
+              </h2>
+              <div className="space-y-4 text-sm text-muted-foreground leading-relaxed tracking-wide max-w-xl">
+                <p>
+                  El SAT publica una lista de contribuyentes que facturan
+                  operaciones inexistentes. Fiscalio la descarga y la compara
+                  con los RFC de tus facturas.
+                </p>
+                <p>
+                  Si un proveedor aparece, su factura queda señalada en el
+                  borrador. Fiscalio no la excluye por ti: tú decides qué hacer.
+                </p>
               </div>
             </div>
-          </div>
-
-          {/* Benefits Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3">
-            {[
-              {
-                icon: FileCode2Icon,
-                title: "El SAT estandarizó XMLs en 2022",
-                stat: "XML",
-                description:
-                  "Todos los CFDIs usan el mismo formato. Eso hace posible la clasificación automática. No funcionaba antes. Funciona ahora.",
-              },
-              {
-                icon: ActivityIcon,
-                title: "Patrones específicos",
-                stat: "RESICO",
-                description:
-                  "El sistema se adapta a tu uso. Eventualmente sabrá que 'Google Ads' es publicidad, o que 'Telmex' es servicios de Internet",
-              },
-              {
-                icon: ServerOffIcon,
-                title: "Local-Only",
-                stat: "0 servidores",
-                description:
-                  "Tus datos nunca saldrán de tu computadora. Cero posibilidad de auditoría por 'subir XMLs a servidor X'. Cumples sin exponer información.",
-              },
-            ].map((benefit, index) => (
-              <div
-                key={benefit.title}
-                className={`py-12 lg:py-20 ${index < 2 ? "lg:border-r border-border" : ""} ${index > 0 ? "lg:pl-12" : ""} ${index < 2 ? "lg:pr-12" : ""}`}
+            <div className="min-w-0 lg:col-span-7">
+              <SceneStage
+                className="px-4 py-10 sm:px-10 sm:py-24 lg:px-6 xl:px-10"
+                imageClassName="object-right"
               >
-                <div className="space-y-8">
-                  <div className="flex items-start justify-between">
-                    <div className="p-3 border border-border">
-                      <benefit.icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-2xl lg:text-3xl text-muted-foreground/50">
-                      {benefit.stat}
-                    </span>
-                  </div>
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-medium tracking-tight font-display">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
-                      {benefit.description}
-                    </p>
-                  </div>
+                <SupplierScene />
+              </SceneStage>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Data Section */}
+      <section id="datos" className="border-b border-border">
+        <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-4">
+              <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
+                [03] TUS DATOS
+              </span>
+            </div>
+            <div className="lg:col-span-8 space-y-10">
+              <h2 className="text-2xl lg:text-3xl font-medium tracking-tight font-display">
+                La app guarda tus datos en tu computadora
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm leading-relaxed tracking-wide">
+                <div className="space-y-3 border-t border-border pt-6">
+                  <h3 className="font-display text-lg font-medium tracking-tight">
+                    Cuando usas Fiscalio
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Tus facturas y borradores se guardan en tu equipo. La app no
+                    pide tu e.firma ni la contraseña del SAT.
+                  </p>
+                </div>
+                <div className="space-y-3 border-t border-border pt-6">
+                  <h3 className="font-display text-lg font-medium tracking-tight">
+                    En la sesión gratuita
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Me envías los XML del mes por correo. Los uso solo para
+                    preparar tu borrador y los elimino al terminar la sesión.
+                  </p>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -344,7 +366,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-4">
                 <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                  [03] COMPARACIÓN
+                  [04] COMPARACIÓN
                 </span>
               </div>
               <div className="lg:col-span-8">
@@ -358,93 +380,39 @@ export default function LandingPage() {
           {/* Comparison Table Header */}
           <div className="grid grid-cols-12 gap-4 py-6 border-b border-border text-[10px] tracking-[0.2em] text-muted-foreground">
             <div className="col-span-4">CONCEPTO</div>
-            <div className="col-span-4">APPS_NUBE</div>
+            <div className="col-span-4">APPS EN LA NUBE</div>
             <div className="col-span-4">FISCALIO</div>
           </div>
 
           {/* Comparison Rows */}
-          {[
-            {
-              label: "Costo mensual",
-              cloud: "$300-800 MXN",
-              local: "$0",
-              highlight: true,
-            },
-            {
-              label: "Costo anual",
-              cloud: "$3,600-9,600 MXN",
-              local: "$0",
-              highlight: true,
-            },
-            {
-              label: "Costo a 3 años",
-              cloud: "$10,800-28,800 MXN",
-              local: "$599 MXN",
-              highlight: true,
-            },
-            {
-              label: "Ubicación de datos",
-              cloud: "Servidores externos",
-              local: "Tu computadora",
-            },
-            {
-              label: "Funciona sin internet",
-              cloud: "NO",
-              local: "SÍ",
-              isBoolean: true,
-            },
-            { label: "El precio aumenta", cloud: "Cada año", local: "Nunca" },
-            { label: "Dueño del software", cloud: "La empresa", local: "Tú" },
-            { label: "Código fuente", cloud: "Oculto", local: "Incluido" },
-          ].map((row) => (
+          {comparison.map((row) => (
             <div
               key={row.label}
-              className="grid grid-cols-12 gap-4 py-6 border-b border-border items-center text-sm"
+              className="grid grid-cols-12 gap-4 py-6 border-b border-border items-center text-xs sm:text-sm"
             >
               <div className="col-span-4 text-muted-foreground">
                 {row.label}
               </div>
-              <div className="col-span-4">
-                {row.isBoolean ? (
-                  <X className="h-4 w-4 text-muted-foreground/50" />
-                ) : (
-                  <span className="text-muted-foreground">{row.cloud}</span>
-                )}
+              <div className="col-span-4 text-muted-foreground">
+                {row.cloud}
               </div>
-              <div className="col-span-4">
-                {row.isBoolean ? (
-                  <Check className="h-4 w-4" />
-                ) : (
-                  <span
-                    className={
-                      row.highlight ? "text-accent-rust font-medium" : ""
-                    }
-                  >
-                    {row.local}
-                  </span>
-                )}
+              <div
+                className={
+                  row.highlight
+                    ? "col-span-4 text-accent-rust font-medium"
+                    : "col-span-4"
+                }
+              >
+                {row.local}
               </div>
             </div>
           ))}
 
-          {/* Summary */}
-          <div className="py-12 lg:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-4">
-                <span className="text-[10px] tracking-[0.3em] text-muted-foreground">
-                  AHORRO_ESTIMADO
-                </span>
-              </div>
-              <div className="lg:col-span-8">
-                <div className="text-3xl lg:text-4xl tracking-tight font-display text-accent-rust font-semibold">
-                  $10,000+ MXN
-                  <span className="text-muted-foreground ml-4 text-lg">
-                    en 3 años
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="py-8 text-xs text-muted-foreground leading-relaxed tracking-wide">
+            Precio durante la beta. Al lanzamiento público costará $599 IVA
+            incluido. Las actualizaciones 1.x están incluidas; la versión 2.0 se
+            compra aparte.
+          </p>
         </div>
       </section>
 
@@ -456,12 +424,12 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-4">
                 <span className="text-[10px] tracking-[0.3em] text-background/50">
-                  USUARIOS
+                  PERFILES
                 </span>
               </div>
               <div className="lg:col-span-8">
                 <h2 className="text-2xl lg:text-3xl font-medium tracking-tight font-display">
-                  Quién usa Fiscalio
+                  Para quién es Fiscalio
                 </h2>
               </div>
             </div>
@@ -483,7 +451,7 @@ export default function LandingPage() {
                 title: "Diseñador/Consultor Creativo",
                 subtitle: "Gastos mezclados entre trabajo y uso personal",
                 description:
-                  "Ingresos variables por plataformas. Mezclas gastos personales y de negocio. Necesitas clasificar rápido para tus declaraciones.",
+                  "Facturas a varios clientes y tienes gastos por separar. Necesitas clasificar rápido para tu declaración mensual.",
               },
               {
                 icon: Store,
@@ -551,32 +519,35 @@ export default function LandingPage() {
                 CONCLUSIÓN
               </span>
               <h2 className="text-3xl lg:text-4xl xl:text-5xl font-medium font-display tracking-tight leading-tight">
-                Asegura tu lugar en la{" "}
-                <span className="text-muted-foreground block">
-                  beta privada
-                </span>
+                Prepara tu borrador
+                <span className="text-muted-foreground block">del mes</span>
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed tracking-wide max-w-lg">
-                Estamos construyendo Fiscalio en público. Únete a nuestra beta privada para obtener acceso anticipado y asegurar el precio fundador de{" "}
-                <span className="text-accent-rust font-medium">$419 MXN</span>
-                {" "}en lugar de{" "}
-                <span className="text-accent-rust font-medium">$599 MXN</span>.
-                Unirte a la lista es gratis. Solo pagas si decides comprar cuando el producto esté listo.
+                Sesión gratuita de 30 minutos. Si decides seguir, el precio beta
+                es de{" "}
+                <span className="text-accent-rust font-medium">
+                  $486 IVA incluido
+                </span>
+                , pago único.
               </p>
             </div>
             <div className="lg:col-span-4 space-y-6">
-              <Link href="?dialog=open&source=footer" scroll={false}>
+              <Link
+                href="?dialog=open&source=footer"
+                scroll={false}
+                className="block"
+              >
                 <Button
                   size="lg"
                   className="w-full text-xs tracking-[0.15em] h-14 rounded-none uppercase"
                 >
-                  Unirme a la beta privada
+                  Prepara tu borrador gratis
                   <ArrowRight className="h-3.5 w-3.5 ml-3" />
                 </Button>
               </Link>
               <p className="text-[10px] text-muted-foreground tracking-wide text-center">
-                Sin pago ahora. Sin compromisos. Recibes la guía RESICO gratuita
-                al unirte.
+                Sin obligación de comprar. También recibes la guía RESICO
+                gratuita.
               </p>
               <p className="text-[10px] text-muted-foreground tracking-wide text-center">
                 Compatible con Windows y Mac con procesador Intel.

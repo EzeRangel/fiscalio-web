@@ -242,14 +242,14 @@ export default function RetencionesPage() {
               </h2>
               <div className="space-y-4 max-w-xl">
                 <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
-                  Usa nuestra calculadora para asegurar que tu CFDI esté correcto. Si quieres llevar el control de todas tus facturas, retenciones y saber cuánto te toca pagarle al SAT cada mes de forma automática, únete a la Waitlist de <strong>Fiscalio</strong>.
+                  Usa nuestra calculadora para asegurar que tu CFDI esté correcto. Para ver el mes completo, en una sesión gratuita armamos con <strong>Fiscalio</strong> el borrador de tu declaración mensual con tus CFDIs.
                 </p>
               </div>
             </div>
             <div className="lg:col-span-4 space-y-6">
               <WaitlistCta />
               <p className="text-[10px] text-muted-foreground tracking-wide text-center uppercase">
-                Cupo limitado con precio fundador disponible
+                Sesión gratuita de 30 minutos
               </p>
             </div>
           </div>

@@ -261,20 +261,18 @@ export default function CalculatorPage() {
                 <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
                   Esta calculadora es solo el inicio. <strong>Fiscalio</strong>{" "}
                   es el sistema diseñado para freelancers que lee tus facturas,
-                  clasifica tus gastos y te dice exactamente cuánto IVA e ISR
-                  tienes que pagar cada mes,{" "}
-                  <strong>sin que muevas un solo dedo.</strong>
+                  sugiere cómo clasificar tus gastos y arma el borrador de tu
+                  declaración mensual con ISR, IVA y retenciones.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
-                  Sin mensualidades. Sin servidores en la nube. Tus datos, tu
-                  control, tu tranquilidad fiscal.
+                  Sin mensualidades. La app guarda tus datos en tu computadora.
                 </p>
               </div>
             </div>
             <div className="lg:col-span-4 space-y-6">
               <WaitlistCta />
               <p className="text-[10px] text-muted-foreground tracking-wide text-center uppercase">
-                Cupo limitado con precio fundador disponible
+                Sesión gratuita de 30 minutos
               </p>
             </div>
           </div>
