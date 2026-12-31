@@ -5,12 +5,10 @@ import {
   useEffect,
   useRef,
   useState,
-  useTransition,
 } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import {
-  redirect,
   usePathname,
   useRouter,
   useSearchParams,
@@ -25,12 +23,9 @@ import {
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
-import { signupWaitlist } from "@/actions/signupWaitlist";
-import { toast } from "sonner";
-import { getCampaignParams, trackEvent } from "@/lib/analytics";
-import { sanitizeUtmParams } from "@/lib/campaign-params";
+import { useWaitlistSignup } from "@/hooks/use-waitlist-signup";
+import { trackEvent } from "@/lib/analytics";
 import { MARKETING_CONSENT_TEXT, PRIVACY_URL } from "@/lib/consent";
-import { rememberSignupEmail } from "@/lib/signup-email-storage";
 import { getSignupIntent, type SignupIntent } from "@/lib/signup-intent";
 import { resolveWaitlistSource } from "@/lib/waitlist-source";
 
@@ -71,7 +66,7 @@ export function WaitlistDialog() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
+  const { signup, isPending } = useWaitlistSignup();
   const [marketingConsent, setMarketingConsent] = useState(false);
 
   const query = searchParams.get("dialog");
@@ -96,7 +91,7 @@ export function WaitlistDialog() {
     }
   }, [open, source, pathname]);
 
-  const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
 
     const form = e.currentTarget;
@@ -104,34 +99,7 @@ export function WaitlistDialog() {
       email: { value: string };
     };
 
-    startTransition(async () => {
-      const email = formElements.email.value;
-      const response = await signupWaitlist({
-        email,
-        source,
-        marketingConsent,
-        utms: sanitizeUtmParams(getCampaignParams()),
-      });
-
-      if (response?.error || !response.record) {
-        const errorMessage =
-          response.error ??
-          "El servicio de la waitlist no pudo guardar tu email.";
-
-        toast.error("Ocurrió un error", {
-          description: errorMessage,
-        });
-      } else {
-        trackEvent("waitlist_signup", {
-          method: "email",
-          signup_source: source,
-          marketing_consent: marketingConsent,
-          page_path: pathname,
-        });
-        rememberSignupEmail(email);
-        redirect(`/signup/thank-you?id=${response.record}&source=${source}`);
-      }
-    });
+    signup({ email: formElements.email.value, source, marketingConsent });
   };
 
   const intent = getSignupIntent(source);

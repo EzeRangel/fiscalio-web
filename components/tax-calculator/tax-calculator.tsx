@@ -10,8 +10,8 @@ import {
 } from "@/lib/tax-calculator";
 import { formatCurrency, formatPercent } from "@/lib/format-currency";
 import { Switch } from "@/components/ui/switch";
-import { InlineReportForm } from "./inline-report-form";
-import { AnimatePresence, motion } from "framer-motion";
+import { DraftCta } from "./draft-cta";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { VaultCard } from "./vault-card";
 import { TAX_CONSTANTS } from "@/lib/tax-constants";
@@ -44,6 +44,7 @@ export function TaxCalculator({
   initialTipoCliente = "FISICA",
   source = "calculadora_general",
 }: TaxCalculatorProps = {}) {
+  const reduceMotion = useReducedMotion();
   const [rawInput, setRawInput] = useState<string>("");
 
   const [tipoIngreso, setTipoIngreso] = useState<TipoIngreso>(initialTipoIngreso);
@@ -102,14 +103,6 @@ export function TaxCalculator({
     const raw = e.target.value.replace(/[^0-9.]/g, "");
     setRawInput(raw);
   }, []);
-
-  const today = new Date()
-    .toLocaleDateString("es-MX", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    })
-    .toUpperCase();
 
   const ivaLabel =
     tipoIngreso === "NACIONAL"
@@ -533,23 +526,19 @@ export function TaxCalculator({
           </AnimatePresence>
         </div>
 
-        {/* Footer / Send report */}
         <AnimatePresence>
           {result.subtotal > 0 && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="overflow-hidden"
             >
-              <InlineReportForm 
-                result={result}
-                generalRegimeResult={generalRegimeResult}
-                gastosPercent={gastosPercent}
-                tipoIngreso={tipoIngreso}
-                tipoCliente={tipoCliente}
-                date={today}
-              />
+              <DraftCta />
             </motion.div>
           )}
         </AnimatePresence>

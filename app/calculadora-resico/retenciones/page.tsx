@@ -3,7 +3,6 @@ import { TaxCalculator } from "@/components/tax-calculator/tax-calculator";
 import { Metadata } from "next";
 import Link from "next/link";
 import { WaitlistDialog } from "@/components/waitlist-dialog";
-import { WaitlistCta } from "@/components/waitlist-cta";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -221,36 +220,6 @@ export default function RetencionesPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA - Introducing Fiscalio */}
-      <section className="py-24 lg:py-40 border-b border-border">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-8 space-y-8">
-              <span className="text-[10px] tracking-[0.3em] text-muted-foreground font-mono">
-                MÁS ALLÁ DE LA SIMULACIÓN
-              </span>
-              <h2 className="text-3xl lg:text-4xl xl:text-5xl font-medium font-display tracking-tight leading-tight">
-                ¿Listo para dejar de pelear <br />
-                <span className="text-muted-foreground">
-                  con los impuestos?
-                </span>
-              </h2>
-              <div className="space-y-4 max-w-xl">
-                <p className="text-sm text-muted-foreground leading-relaxed tracking-wide">
-                  Usa nuestra calculadora para asegurar que tu CFDI esté correcto. Para ver el mes completo, en una sesión gratuita armamos con <strong>Fiscalio</strong> el borrador de tu declaración mensual con tus CFDIs.
-                </p>
-              </div>
-            </div>
-            <div className="lg:col-span-4 space-y-6">
-              <WaitlistCta />
-              <p className="text-[10px] text-muted-foreground tracking-wide text-center uppercase">
-                Sesión gratuita de 30 minutos
-              </p>
             </div>
           </div>
         </div>

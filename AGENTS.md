@@ -53,7 +53,7 @@ Check `~/Projects/home/docs/fiscalio/CONTENT.md` for more information as needed.
     - `/admin/og-generator`
     - `/admin/pfd-template`
   - `app/blog/<slug>/` SEO posts. These are **hand-written `page.tsx`** per folder, not generated from markdown. The `app/blog/[slug]/` dynamic segment exists _only_ to serve `llms.txt` from `assets/llm-context/<slug>.md`.
-- `actions/` — `"use server"` files `sendTaxReport.ts` (Resend + tax-report email), `signupWaitlist.ts` (Airtable + Resend)
+- `actions/` — `"use server"` file `signupWaitlist.ts` (Airtable + Resend)
 - `lib/` pure functions and utilities, helpers and accessors
 - `components/` — feature components, (React Email). Note the split: some email components live at the top level (`components/email-thankyou.tsx`, `components/email-update.tsx`) while others are in `components/emails/` — don't unify without a reason.
 - `assets/` — read at runtime via `fs.readFile(process.cwd(), "assets", ...)`. Files here must stay in the deploy bundle.
@@ -69,7 +69,7 @@ Required env vars (read via `lib/constants.ts` and inline `process.env`):
 - `NEXT_PUBLIC_GA_ID` — Google Analytics, only loaded in production (`app/layout.tsx:49`)
 - `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`
 - `AIRTABLE_ACCESS_TOKEN`, `AIRTABLE_BASE` — Airtable base ID
-- `RESEND_API_KEY` — used by both server actions
+- `RESEND_API_KEY` — used by the `signupWaitlist` server action and the Stripe webhook
 - `PORT` — dev server port (`.env.local` defaults to `3001`; Next's startup banner will still print 3000, trust `PORT`)
 
 `.env.local` is gitignored. Without these, server actions silently fail or no-op. `from` address for Resend is hardcoded to `Fiscalio <noresponder@fiscalio.app>` in `actions/`.
